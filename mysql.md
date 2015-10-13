@@ -31,6 +31,7 @@ mysql> show variables like '%char%';
 +--------------------------+------------------------------------------------------+
 8 rows in set (0.00 sec)
 ```
+6. 停止mysql `mysqladmin -u root shutdown`
 
 ### 安装mysql为windows服务
 1. 执行命令：mysqld -install将mysql安装到windows的服务。执行成功后会提示：Service successfully installed.
