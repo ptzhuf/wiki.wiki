@@ -101,6 +101,7 @@ public class CreateAppStep {
 }
 ```
 注意必须用ContextConfiguration 不能用 SpringApplicationConfiguration cucumber执行无法识别.
+
 5. 再次运行检查控制台, 如果需要junit执行就要再创建一个 junit的类
 ```
 package org.hmzb.ptgen;
