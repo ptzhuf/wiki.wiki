@@ -1,0 +1,81 @@
+### ng配置文件在哪里
+1. 一般在 `/etc/nginx` 目录下的  `nginx.conf`
+
+### ng如何平滑重启
+1. 0.8.x之后的ng可以直接执行`nginx -s reload`
+
+### ng手工启动
+1. `/usr/local/nginx/sbin/nginx` 
+
+### ng配置从一个二级域名转到一个本地tomcat应用中(保持cookies)
+``` nginx
+server {
+        listen 80;
+        server_name xxxx.fqyouxi.com;
+
+        location / {
+                proxy_pass http://localhost:8080/yourappContext/;
+                proxy_cookie_path /yourappContext/ /;
+                proxy_redirect off;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                client_max_body_size 10m;
+                client_body_buffer_size 128k;
+                proxy_connect_timeout 90;
+                proxy_read_timeout 90;
+                proxy_buffer_size 4k;
+                proxy_buffers 6 32k;
+                proxy_busy_buffers_size 64k;
+                proxy_temp_file_write_size 64k;
+        }        
+}
+```
+
+### centos 7 安装nginx
+1. 解压tar.gz包到文件夹中
+2. `./configure`
+```
+  nginx path prefix: "/usr/local/nginx"
+  nginx binary file: "/usr/local/nginx/sbin/nginx"
+  nginx configuration prefix: "/usr/local/nginx/conf"
+  nginx configuration file: "/usr/local/nginx/conf/nginx.conf"
+  nginx pid file: "/usr/local/nginx/logs/nginx.pid"
+  nginx error log file: "/usr/local/nginx/logs/error.log"
+  nginx http access log file: "/usr/local/nginx/logs/access.log"
+  nginx http client request body temporary files: "client_body_temp"
+  nginx http proxy temporary files: "proxy_temp"
+  nginx http fastcgi temporary files: "fastcgi_temp"
+  nginx http uwsgi temporary files: "uwsgi_temp"
+  nginx http scgi temporary files: "scgi_temp"
+```
+遇到找不到的模块都用 `yum install 对应模块-devel`
+
+3. `make && make install`
+
+### ng配置文件服务
+在 `nginx.conf`中http节点下增加一个server
+``` nginx
+    server {
+        listen 80;
+        server_name  192.168.0.18;  
+        location / {
+            root /home/www/fqtv/;
+            index index.shtml;
+        }      
+
+    }
+```
+
+### nginx 限制ip访问
+```
+        server
+        {
+        listen 80;
+        server_name xx.xx.xx.xxip;
+
+        location / {
+                allow ipxx.xx.xx.xx;
+                deny all;
+        }
+```

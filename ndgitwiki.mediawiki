@@ -1,0 +1,195 @@
+== 简介 ==
+
+== 安装 ==
+*安装客户linux端
+yum install perl-ExtUtils-CBuilder perl-ExtUtils-MakeMaker <br/>
+yum install tcl <br/>
+yum install gettext-devel <br/>
+wget http://kernel.org/pub/software/scm/git/git-2.2.0.tar.gz<br/>
+tar zxvf git-2.2.0.tar.gz<br/>
+cd git-2.2.0<br/>
+./configure<br/>
+make<br/>
+make install
+
+*检查安装位置
+whereis git<br/>
+git --version
+
+*可能碰见的错误：
+
+a、GIT错误
+usr/local/git/share/locale'
+Can't locate ExtUtils/MakeMaker.pm in @INC (@INC contains: /usr/local/lib64/perl5 /usr/local/share/perl5 /usr/lib64/perl5/vendor_perl /usr/share/perl5/vendor_perl /usr/lib64/perl5 /usr/share/perl5 .) at Makefile.PL line 3.
+BEGIN failed--compilation aborted at Makefile.PL line 3.
+
+解决：yum install perl-ExtUtils-MakeMaker
+
+b、tclsh failed; using unoptimized loading
+MSGFMT    po/de.msg make[1]: *** [po/de.msg] Error 127
+
+解决：yum install tcl
+
+c、/bin/sh: msgfmt: command not found
+make: *** [po/build/locale/da/LC_MESSAGES/git.mo] Error 127
+
+解决：yum install gettext-devel
+
+d、git clone时候提示fatal: Unable to find remote helper for 'https'
+
+解决：yum install libcurl-devel
+
+== 使用 ==
+#clone一个项目
+
+git clone ssh://git@lifeba_vps:bqueue.git
+
+添加文件到版本库
+
+git add test2.txt
+git commit -m "add test2.txt"
+git push
+
+获取最新代码
+
+git pull
+git fetch git路径
+
+更新文件提交
+
+git commit -a  或 git commit -a -e        提交全部修改文件，并调用vim编辑提交日志。
+git push
+
+查看状态
+
+git status #查看版本库的状态。可以得知哪些文件发生了变化，哪些文件还没有添加到git库中等等。 建议每次commit前都要通过该命令确认库状态。
+
+查看未版本控制
+
+git clean -dxf          用于清除未跟踪文件。
+git clean -dnf          可以显示需要删除的文件，但不包括被.gitignore忽略的。
+
+冲突解决
+
+git rebase
+git add -u  表示把所有已track的文件的新的修改加入缓存，但不加入新的文件。
+git rebase --continue #有冲突继续解决，重复这这些步骤，直到rebase完成。
+如果中间遇到某个补丁不需要应用，可以用下面命令忽略：
+git rebase --skip
+如果想回到rebase执行之前的状态，可以执行：
+git rebase --abort
+
+== 命令大全 ==
+
+'''配置和创建代码仓库'''<br/>设置提交时的编辑器（默认是nano）：<br/>$ export GIT_EDITOR=vim&nbsp;<br/>或者<br/>$ git config --global core.editor vim
+
+设置文件比较工具：<br/>$ git config --global merge.tool vimdiff
+
+$ git config --global diff.tool vimdiff
+
+$ git config --global difftool.prompt No
+
+
+
+忽略文件权限：
+
+$ git config core.filemode false
+
+<br/>配置个人信息，即提交时显示的作者信息，如：<br/>$ git config user.name "jzj"<br/>$ git config user.email "[mailto:jzj@domain <font color="#0066cc">jzj@domain</font>]"
+
+
+
+这些git config命令其实是写到~/.gitconfig这个配置文件中，直接写这个文件效果是一样的，比如要使git命令的输出有高亮，则在.gitconfig中加
+
+[color]
+
+&nbsp;&nbsp;&nbsp; ui = auto
+
+
+
+创建一个新Git仓库：<br/>$ git init
+
+'''查询信息(inquiry)'''<br/>这部分和SVN中对应命令很像
+
+查看配置信息：<br/>$ git config --list
+
+查看仓库的状态信息：<br/>$ git status
+
+查看两个版本的差异<br/>$ git diff<br/>由于Git中引入了index的概念，因此和svn相比，git diff可分为加--cached和不加两种：<br/>$ git diff&nbsp; # 显示本地改动但没有stage的改动<br/>$ git diff --cached # 显示已经stage过的本地改动，也就是如果执行git commit会提交的改动
+
+$ git diff master..test # 两个branch间的差别<br/>$ git diff --stat&nbsp; # 显示统计信息
+
+历史信息<br/>$ git log<br/>$ git log -p # 显示patch<br/>$ git log --stat&nbsp; # 行数统计<br/>$ git log --topo-order --graph # 用简单图形显示commit间的拓扑关系<br/>$ git log -n # 仅列出前n个
+
+$ git log --pretty=oneline<br/>$ git show-branch&nbsp; --more=n # 前n个提交历史信息<br/><br/>查看更改内容<br/>$ git show &lt;sha&gt; # 查看指定commit的改动
+
+另外，对工作目录中文件操作有git ls-files，git grep等命令。
+
+'''提交(commit)'''<br/>和SVN不同的是，Git中的Checkin分两步，即stage和commit。如：<br/>$ git add a.c&nbsp; # stage改动，更改index（index是一个临时动态文件，描述了整个工程目录，并记录了作了哪些改动）。stage过的改动会在git diff --cached中显示出来。<br/>$ git commit -m "comments" # 提交改动
+
+加-a参数可以将前面两步合二为一：<br/>$ git commit -a<br/>但它仅限于tracked的文件。比如新建一个文件但没有git add过，它还是untracked状态，那加-a也没用。
+
+'''补丁(patch)'''<br/>生成补丁<br/>$ git format-patch -n&nbsp; master # 生成最近n次commit的patch<br/>$ git format-patch master~4..master~2 # 生成master~4和master~2之间差异的patch<br/>$ git format-patch -s &lt;sha&gt; # 生成指定commit的patch，加签名<br/>应用补丁<br/>git am 用了git apply，用它打补丁会生成commit信息。如果出现错误<br/>previous rebase directory ../.git/rebase-apply still exists but mbox given<br/>可以用<br/>$ git am --abort
+
+前面方法用于已经commit的更改，如果是用git diff生成的本地修改的patch，则可以用下面方法：<br/>生成本地修改的patch：<br/>$ git diff | tee diff.patch<br/>应用patch时用：<br/>$ git apply --ignore-space-change --ignore-whitespace diff.patch<br/>或者
+
+$ patc -p1 < diff.patch<br/>当然这更像Svn中的习惯，在git里反正是本地提交，提交的成本很低，所以可以先提交再生成patch。
+
+branch之间打patch用：<br/>$ git cherry-pick
+
+'''撤消(undo)'''<br/>和撤消相关的有三个命令：git checkout, git revert和git reset。
+
+如取消本地没有stage过的改动（即没有通过git add等命令记录到index中的改动）：<br/>$ git checkout . # index不变，工作目录改变
+
+再如<br/>$ git checkout HEAD^&nbsp; # 返档到前一次commit的版本<br/>$ git checkout &lt;sha&gt;&nbsp; # 返档到指定commit版本
+
+git reset 不仅作用于工作目录，而且作用于index文件。git reset有三种方式，分别为soft, hard和mixed方式。<br/>$ git reset --soft &lt;sha&gt; # 既不影响index也不影响工作目录，也就是说用git diff --cached还是可以看到撤消的改动<br/>$ git reset --mixed &lt;sha&gt; # index改变，但工作目录不变<br/>$ git reset --hard &lt;sha&gt;，# 将index和工作目录都恢复到指定版本。相当于svn revert -R *<br/>撤消后，git log无法看到撤消的commit历史，但可以用下面命令看到：<br/>$ git reflog
+
+git checkout和git reset --hard的区别在于：<br/>git checkout .&nbsp; # 清除本地更改，但不清除index。举例来说，之前git add但没commit的作用还在。<br/>git reset --hard HEAD&nbsp; # 清除本地更改，包括index。所以git add过的也清除了。<br/><br/>git revert 进行一次与指定版本相反的commit。如：<br/>$ git revert &lt;sha&gt; # commit一次和&lt;sha&gt;指定commit相反的改动<br/>$ git revert -n &lt;sha&gt; # 和前一命令一样，但不提交<br/>git revert可以把中间的commit作用消除，且git revert不会改变已有的历史记录。当项目是基于已有Git仓库时这很有用。
+
+如果只是想修改commit时的提交信息，可以用：<br/>$ git commit --amend
+
+'''分支(branch)'''<br/>新建<br/>$ git branch new_branch<br/>或<br/>$ git checkout -b new_branch<br/>查看<br/>$ git show-branch<br/>提取<br/>$ git checkout new_branch<br/>删除<br/>$ git branch -d new_branch<br/>归并其它分支<br/>$ git merge branchname
+
+'''杂项：'''<br/>某些文件不需要让Git去track，可以在.gitignore中设置忽略这些文件。
+
+指定特定文件用--，如：<br/>$ git checkout -- dir/main.c
+
+Git有几个内置的符号索引指针：<br/>HEAD：永远指向当前分支的最近一次commit<br/>ORIG_HEAD：git reset或git merge后，原来的HEAD被存在这里<br/>FETCH_HEAD：git fetch后所有分支的头索引指针<br/>MERGE_HEAD：git merge时另一分支的头索引指针
+
+相对索引：HEAD^ HEAD^^ HEAD~2 [mailto:HEAD@%7B2 <font color="#0066cc">HEAD@{2</font>]}等
+
+如果手头的工作做了一半，但有一个小的但紧急的bug要fix，可以用git stash。它像一个栈一样将当前的工作上下文push到栈中，当bug fix完了再pop出来。<br/>$ git stash "current work"<br/>$ git commit -a -m "trivial bug fix"<br/>$ git stash apply<br/>&nbsp;<br/>gitk：图形化的git diff
+
+当碰到regression时，可以用git bisect和git blame。前者用来查找问题从哪个版本开始出现，后者列出每行代码的修改者和时间。
+
+分布式管理<br/>复制代码仓库<br/>$ git clone /tmp/repo repo # 在当前目录下创建/tmp/repo的代码仓库拷贝
+
+复制远程代码仓库（如用户名zjin，主机名zjin-machine）
+
+$ git clone zjin@zjin-machine:/home/zjin/repo
+
+向远程代码仓库提交<br/>$ git push /tmp/repo master # 将本地master分支中的改动提交到/tmp/repo中<br/>从远程代码仓库同步<br/>$ git pull /tmp/repo master # 将/tmp/repo中的改动同步到本地的master分支中<br/>该命令相当于git fetch 加 git merg
+
+
+== windows git ==
+
+=== 安装包 ===
+
+Git-1.9.5-preview20141217.exe
+
+=== window 下载文件 ===
+
+<span style="font-size: larger;">打开Git Gui选择克隆版本库<br/>&nbsp;Source Location: [mailto:root@172.24.133.105:~/nds/nds/ root@172.24.133.105:~/nds/nds/]<br/>&nbsp;Target Directory: D:/ndceph/gitnds<br/>&nbsp;gitnds必须不存在<br/>&nbsp;<br/>弹出的rskey输入yes,点击Ok继续<br/>输入3次密码就OK了，下载完成linux版本库</span>
+
+=== 关于上传文件 ===
+
+<span style="font-size: larger;">前期准备,本地在git bash注册<br/>&nbsp;git config --global user.email "[mailto:278353154@qq.com 278353154@qq.com]"<br/>&nbsp;git config --global user.name "xielx"<br/>修改完后 在未缓存的改动中会提示文件<br/>缓存改动-->提交-->上传</span>
+
+git config --bool core.bare true<br/>本地不上传执行<br/>git config receive.denyCurrentBranch ignore<br/>上传失败执行<br/>git config 'receive.denyCurrentBranch' warn
+
+== 扩展 ==
+
+1. [http://gitbook.liuhui998.com/5_8.html git hooks]
+
+2. [http://git-scm.com/book/zh/v1 git book-cn]

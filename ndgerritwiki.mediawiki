@@ -1,0 +1,240 @@
+== 安装 ==
+
+===安装===
+<br/>gerrit的安装很简单，下载gerrit jar包安装即可，下面示例演示。<br/>1. 安装环境：CentOS 6.5/gerrit 2.9(注：如果需要'''verified、replication'''功能在安装过程输入Y，默认不安装!)
+
+ $ yum install java-1.7.0-openjdk.x86_64
+ $ adduser gerrit
+ $ su gerrit
+ $ cd /home/gerrit
+ $ wget [https://gerrit-releases.storage.googleapis.com/gerrit-2.9.1.war https://gerrit-releases.storage.googleapis.com/gerrit-2.9.1.war]
+ $ java -jar gerrit-2.9.1.war init -d ~/gerrit
+ $ ./bin/gerrit.sh start
+
+===配置===
+/home/nds/gerrit2/etc/gerrit.config
+
+ [gerrit]
+     basePath = git
+     canonicalWebUrl = [http://192.168.153.92:8080/ http://192.168.153.92:8080/]
+ [database]
+     type = h2
+     database = db/ReviewDB
+ [index]
+     type = LUCENE
+ [auth]
+     type = HTTP
+ [sendemail]
+     smtpServer = localhost
+ [container]
+     user = nds
+     javaHome = <span style="background-color:#FFFF00;">/usr/lib/jvm/java-1.7.0-openjdk-1.7.0.75.x86_64/jre</span>
+ [sshd]
+     listenAddress = *:29418
+ [httpd]
+     listenUrl = [http://*:8080/ http://*:8080/]
+ [cache]
+     directory = cache
+ 
+着色部分为JAVA_HOME，注意版本和路径
+
+===启动===
+
+ # cd /home/nds/gerrit2
+ # ./bin/gerrit.sh start
+
+== http认证方式 ==
+
+默认的使用OpenID，在配置文件中修成HTTP，然后重启。
+
+ $vi ~/gerrit/etc/gerrit.config
+ $~/gerrit/bin/gerrit.sh restart
+
+安装apache并配置反向代理
+
+ $yum install httpd.x86_64
+ $vim /etc/httpd/conf/httpd.conf    #配置以下内容
+ <VirtualHost *:80> 
+    ProxyRequests Off
+    ProxyVia Off
+    ProxyPreserveHost On
+    <Proxy *>
+         Order deny,allow
+         Allow from all
+    </Proxy>
+   <Location /login/>
+       AuthType Basic
+       AuthName "Gerrit Code Review"
+       Require valid-user
+       AuthUserFile /etc/httpd/conf/passwords
+   </Location>
+   ProxyPass / [http://example.com:8080/ http://example.com:8080/]
+ </VirtualHost>
+
+ 创建用户(gerrit默认第一个登陆注册的账号为管理)
+ htpasswd <span style="background-color:#FFFF00;">-c</span> /etc/httpd/conf/passwords admin  #-c表示创建密码文件，后续添加用户<span style="background-color:#FFFF00;">不能使用-c</span>否则之前的会被覆盖，登陆密码无法在gerrit上进行修改。
+
+注：/etc/httpd/conf/passwords 需要apache有访问权限
+
+==添加代码库==
+*添加已有代码
+ *第一种方法(推荐用这个方法简单)
+ $ cd ~/gerrit/git
+ $ git clone --mirror exist_respository
+ *第二种方法
+ $ ssh nds gerrit create-project --name demo
+ $ cd ~/exist_respository
+ $ git push ssh://admin@localhost:29418/demo *:*
+注：添加完后需要重启gerrit才能生效！
+*新建库可以登陆到gerrit创建
+[[文件:create_project.jpg]]
+
+==用户登陆完成注册==
+使用gerrit账号进行登录，第一次登录的时候会提示完善用户信息，如下图：<br>
+[[文件:reg.jpg]]
+<br>
+*需要完善内容主就是红色标注这三个地方
+ 1.用户的全名：作为gerrit网站的显示名，名字没有说明限制但最好是输入自己名字的全拼并点’Save Changes’。
+ 2.注册邮箱：注册的邮箱需要是有效的，需要通过邮件的验证该邮箱才会生效，此邮箱会作为提交者身份的验证。点击’Register New Email…’按钮输入邮箱再点击’Register’按钮即可，随后会发送一封验证邮件。
+ 3.添加ssh key：添加自己开发机的ssh public key，添加成功后使用ssh协议进行git操作就不需要输入密码验证了。
+如果在一次登陆未完成注册或者之后向修改，可通过setting进行设置修改：<br>
+[[文件:set.jpg]]
+
+==权限设置==
+gerrit把用户分成几个组，组内的用户有相同的权限，项目权限针对组进行设置。<br>
+gerrit内置两个组：
+ Administrators 系统管理拥有绝对的权限，第一个注册的用户属于该组。
+ Non-Interactive Users 只有review、verified的权限，一般添加第三方工具的用户，如：Jenkins
+在项目的access面板内授予用户组相应的权限，在该用户组的用户都会拥有该权限。<br>
+<br>个人经验是，针对分支创建两个组
+  master-owner 该用户拥有合并代码库的权限，主程可添加到该组
+  master-coder 该用户只能提交代码，review别人代码，但是无法把代码合并到gerrit代码库
+如下图展示：<br>
+[[文件:access_nds.jpg]]
+
+==使用ssh命令管理gerrit==
+ $ssh-keygen -f ~/.ssh/admin                            #在gerrit的setting面板(admin账号登陆)把admin.pub添加到SSH Public Keys
+ $ssh -p 29418 -i ~/.ssh/admin 192.168.153.96 -l admin  #登陆，但毕竟麻烦，可通过配置config
+ $vi ~/.ssh/config                                      #输入以下内容，可使用ssh nds直接登陆
+  Host nds
+      Hostname 192.168.153.96
+      User admin
+      Port 29418
+      IdentityFile ~/.ssh/admin
+注：执行ssh nds，显示"****    Welcome to Gerrit Code Review    ****"信息就表示配置生效可用，后续就可以使用 ssh nds gerrit 命令
+
+==replication保证代码库安全==
+在~/gerrit/etc/目录下创建一个配置文件'replication.config'，在该文件添加备份源然后重启gerrit。
+配置示例：
+ [remote "nds"] 
+     url=nds@192.168.153.95:~/${name}.git
+
+== 提交代码 ==
+
+从gerrit上拉取项目代码，代码库地址可以通过project的general查看，选择ssh方式通过添加ssh public key(参考用户登陆完成注册)可不用验证即可提交代码，如下图，点击红色C标注的地方即可完成复制：<br/>[[File:Clone.jpg|文件:Clone.jpg]]<br/>代码库克隆完后，进入到代码库，完成邮箱和用户名的配置，'''配置的邮箱需要与在gerrit注册的邮箱地址一致'''，用户名尽量和全名保持一致，配置命令如下。
+
+ # git clone ssh://chenzb@192.168.153.xx:29418/nds
+ # cd nds
+ # git config user.name “zhenbiao chen”
+ # git config user.email “altnti@126.com”
+
+修改代码后并提交到本地，在把代码push到gerrit最好更新一下代码库。
+
+ git pull --rebase
+
+push代码到gerrit实际上是push到一个虚拟分支上，所以需要指定分支名。
+
+ git push origin HEAD:refs/for/master
+
+gerrit使用Chang-Id作为commit的key，提交到gerrit的commit注释都应该包含Change-Id，如果没有提交代码会失败并出现如下提示：<br/>[[File:Commit fail.jpg|文件:Commit_fail.jpg]]<br/>复制Chnage-Id把它添加到commit注释的最后面(空一行)
+
+ git commit --amend
+ 把Change-Id放置在最后(与注释隔一行)
+ :wq  #vi命令即更新注释并退出
+ git push origin HEAD:refs/for/master   #再次提交，提示'* [new branch]      HEAD -> refs/for/master'表示成功提交
+
+==代码review==
+review的打分规则
+ +2 可以合并到代码库，至少一个才能合并到代码库
+ +1 代码没什么问题，需要其他人再进行review
+ 0  没什么建议，该项可忽略
+ -1 代码有些问题不是很致命，建议不合进代码库
+ -2 代码有严重问题，有一个就不能合到代码库
+
+普通组内成员只能打 +1, 0, -1；只有具有'Label Verified'权限的组才可以+2/-2。
+<br/>可以把'Label Verified/Submit权限开发给一个组，把主程加到该组这样就可以比较好的把控代码质量。
+
+<br/>代码提交后可以出现在 My -> Changes，点击进入后就可以添加相应的reviewer：<br/>
+[[文件:add.jpg]]
+<br/>reviewer登陆gerrit后通过 My -> Changes -> Incoming reviews 可以看到需要review的Change
+<br/>打开某个Change，review完后可通过Reply进行打分<br/>
+[[文件:review.jpg]]
+<br/>review和自动检测都通过后就可以合并到代码库中(submit只有条件满足可合并时才会出现)：<br/>
+[[文件:submit.jpg]]
+
+== 整理备忘 ==
+
+=== 1. 错误解决 ===
+
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+ git config --global receive.denyCurrentBranch ignore  //远程库执行
+
+=== 2. 撤销本地最后一次提交 ===
+
+ git reset --hard HEAD~1
+
+=== 3. 提交 ===
+
+只有push到gerrit才需要git push origin HEAD:refs/for/master；wins->个人开发机, git push即可 4. 状态查看
+
+ git show, git status, git log, git diff, git branch
+
+=== 5. 解决冲突 ===
+
+ git rebase --continue
+
+git rebase --skip
+
+=== 6. 修改还原(尚未commit) ===
+
+ git revert
+
+git checkout -f
+
+=== 7. 提交和追加提交 ===
+
+ git add file
+
+git --amend file git commit -m "modify log" git commit -a --amend //所有修改重新add
+
+=== 8. 远程库变更 ===
+
+ git remote set-url origin  root@192.168.153.87:/root/xiehs/nds
+
+=== 9.提交代码astyle ===
+
+A、程序在s3 debug帐号下的soft目录
+
+B、上传astyle到/root/bin目录下面,chmod u+x astyle增加可执行权限
+
+C、上传pre-commit到 ./nds/.git/hooks目录,执行chmod u+x pre-commt增加可执行权限
+
+=== 10、本地commit全并 ===
+
+A. 在linux执行git rebase -i HEAD~3合并本地的commit,指合并前3个来自windows的提交
+
+B. 显示需要处理的vi文本编辑页面
+
+C. 把后面2个提交commit的第一个单词pick改成squash合并到前一个commit,VI保存退出即开始进行合并
+
+&nbsp;
+
+==参考==
+[介绍Gerrit]http://gerrit-documentation.googlecode.com/svn/Documentation/2.3/intro-quick.html
+<br>[Gerrit简易安装入门]http://my.oschina.net/zhongl/blog/33017
+<br>[烤鸭的gerrit使用总结]http://blog.csdn.net/benkaoya/article/details/8680886
+<br>[Gerrit项目权限设置]http://openwares.net/linux/gerrit_privilege_setup.html
+<br>[CI 系统搭建：五. GitLab、Gerrit、Jenkins 三者整合]http://longgeek.com/2014/01/07/ci-system-structures-five-gitlab-gerrit-jenkins-three-integration/
+<br>[build replication plugin]http://asheepapart.blogspot.tw/2013/12/how-to-build-gerrit-replication-plugin.html
+<br>[Gerrit手册]http://www.yiibai.com/git/git_pull.html

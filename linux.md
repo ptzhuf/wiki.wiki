@@ -1,0 +1,221 @@
+### linux 查看版本
+1. `cat /etc/redhat-release `（Linux查看版本当前操作系统发行版信息）
+2. `cat /proc/version`（Linux查看当前操作系统版本信息）
+3. `uname －a`（Linux查看版本当前操作系统内核信息）
+4. `cat /proc/cpuinfo` （Linux查看cpu相关信息，包括型号、主频、内核信息等）
+5. `getconf LONG_BIT`  （Linux查看版本说明当前CPU运行在32bit模式下， 但不代表CPU不支持64bit）
+6. `lsb_release -a`
+
+### linux 安装rpm包
+rpm -ivh example.rpm 安装 example.rpm 包并在安装过程中显示正在安装的文件信息及安装进度；
+
+### linux 如何查看已经安装的rpm包
+`rpm -qa example*`
+
+### linux 如何卸载rpm软件包
+使用命令` rpm -e `包名，包名可以包含版本号等信息，但是不可以有后缀.rpm 
+
+比如卸载软件包proftpd-1.2.8-1，可以使用下列格式： 
+<pre>
+rpm -e proftpd-1.2.8-1 
+rpm -e proftpd-1.2.8 
+rpm -e proftpd- 
+rpm -e proftpd 
+</pre>
+有时会出现一些错误或者警告： 
+
+... is needed by ... 这说明这个软件被其他软件需要，不能随便卸载 
+
+可以用`rpm -e --nodeps`强制卸载
+
+
+### linux 查看占用端口的进程
+1. netstat -apn | grep port
+2. ps -ef | grep pid
+
+### linux 查看当前路径
+pwd
+
+### linux 新硬盘分区
+1. fdisk -l 查看磁盘分区情况
+2. fdisk /dev/sdb1 创建磁盘分区
+3. m 查看命令帮助
+4. n 创建磁盘分区
+5. p 创建主分区
+6. 1 主分区编号
+7. enter 使用默认开始柱面1
+8. enter 使用全部容量作为分区容量
+9. p 查看分好的分区情况
+10. w 保存分区
+11. reboot 重启系统 或者 partprobe /dev/sdb1 触发操作系统获知新的分区表情况
+
+### linux 分区格式化
+1. mkfs -V -t ext4 -c /dev/sdb1 将/dev/sdb1格式化为ext4文件系统（-t），同时检查是否有坏轨存在（有信心可以不检查-c，检查花费的时间太久了），并且将过程详细列出来（-V）
+
+### linux 文件挂载
+1. mkdir /data 创建目录 data
+2. mount /dev/sdb1 /data 临时挂载
+3. df -hT 查看挂载情况
+3. vi /etc/fstab 修改永久挂载文件
+4. /dev/sdb1     /data     ext4     defaults     0     0 在文件中加入这一行
+
+### linux 修改dns配置
+1. vi /etc/resolv.conf 
+2. nameserver 8.8.8.8
+3. service network restart
+http://ggb98.blog.163.com/blog/static/920685220121170144421/
+
+### linux 多服务器同步时间
+1. crontab -e
+2. 09 * * * * /usr/sbin/ntpdate ntp.99.com >> /var/log/ntpdate.log 加入内容
+
+### linux 查看crontab的运行日志
+crontab的运行情况会被邮件到用户的邮箱中, 比如root用户的就可以在`cat /var/spool/mail/root`中看到
+
+### linux crontab运行 service xxx start 没有生效
+通过查看邮件可以发现service没有被找到, 可以通过`/sbin/service`的方式来保证crontab找到service命令
+
+### linux 查找所有子目录中文件的内容匹配test
+1. grep "test" ./ -rn
+
+### linux 拷贝文件夹a到root下
+1. cp -r /tmp/a /root/
+选项说明:-b 同名,备分原来的文件
+        -f 强制覆盖同名文件
+        -r  按递归方式保留原目录结构复制文件
+
+### linux tar 打包 解压
+tar [-cxtzjvfpPN] 文件与目录 …. <br />
+tar -cvf /tmp/etc.tar /etc <==仅打包，不压缩！ <br />
+tar -cvf /tmp/etc.tar /etc <==打包后，以 gzip 压缩  <br />
+tar -xvf /tmp/etc.tar ←解压到当前目录
+
+### linux 添加yum源
+1. 在目录 /etc/yum.repos.d/ 下添加需要的源的文件
+
+### linux yum安装指定版本的软件
+1. 先用 yum list subversion 找到想要安装的版本
+2. yum install subversion-1.76.54.x86 输入完整的软件名称
+
+### linux 软链接
+1. ln -s 源目录 目标目录
+
+### linux Permission denied
+1. chmod 777 *
+2. chmod -R a+rw files 递归赋予files文件夹所有用户可读可写权限 （不要乱用危险~！）
+
+### linux 新建用户
+1. adduser csvn
+2. passwd csvn
+
+
+### linux 安装 ftp
+<pre>
+yum install vsftpd
+
+ 
+vi /etc/vsftpd/vsftpd.conf
+anonymous_enable=NO
+chroot_local_user=YES 
+chkconfig vsftpd on
+
+useradd -d /data/ftp -g ftp -s /sbin/nologin ciftp
+passwd ciftp
+
+vi /etc/sysconfig/iptables
+-A INPUT -p tcp -m tcp --dport 21 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 20 -j ACCEPT
+service iptables restart
+
+setsebool -P ftp_home_dir 1
+setsebool -P allow_ftpd_full_access  1
+setsebool -P allow_ftpd_use_cifs 1
+setsebool -P allow_ftpd_use_nfs 1
+setsebool -P httpd_enable_ftp_server 1
+setsebool -P tftp_anon_write 1
+
+
+service vsftpd restart
+</pre>
+
+### 修改linux hostname
+1. `vi /etc/sysconfig/network` 修改hostname
+2. `hostname 修改后的主机名`
+3. ctrl d 注销重新登录
+
+
+### 安装maven
+1. 上传maven
+2. 解压maven
+3. 可以做一个软连接 ln -s apache-maven-3.2.2 default
+4. 修改环境变量`vi /etc/profile`
+<pre>
+export MAVEN_HOME=/opt/maven/default
+export PATH=$PATH:$MAVEN_HOME/bin
+</pre>
+
+### 安装ant
+1. 上传ant
+2. 解压ant
+3. 可以做一个软连接 ln -s apache-ant-1.9.0 default
+4. 修改环境变量`vi /etc/profile`
+<pre>
+export ANT_HOME=/opt/ant/default
+export PATH=$PATH:$ANT_HOME/bin
+</pre>
+
+### 安装python, 比较复杂
+1. 上传公司的python(带有插件的)
+2. 安装好必须的东西
+<pre>
+yum install zlib
+yum install zlib-devel
+yum install mysql-devel
+yum install gcc
+</pre>
+3. 编译python
+<pre>
+chmod -R 777 Python-2.7.8
+cd Python-2.7.8/
+./configure
+make
+make install
+cd ..
+</pre>
+4. 拷贝覆盖
+<pre>
+rm -rf /usr/local/lib/python2.7/site-packages
+cp -rf site-packages/ /usr/local/lib/python2.7
+</pre>
+
+### linux 安装subversion
+1. 在目录 /etc/yum.repos.d/ 下添加需要的源的文件wandisco-svn.repo
+<pre>
+[WandiscoSVN]
+name=Wandisco SVN Repo
+baseurl=http://opensource.wandisco.com/centos/6/svn-1.8/RPMS/$basearch/
+enabled=1
+gpgcheck=0
+</pre>
+2. yum list subversion
+<pre>
+已加载插件：fastestmirror
+WandiscoSVN                                                                                       |  951 B     00:00     
+  00:06     
+已安装的软件包
+subversion.x86_64                                      1.8.11-1                                              @WandiscoSVN
+可安装的软件包
+subversion.i686                                        1.6.11-10.el6_5                                       base 
+</pre>
+3. yum install subversion.x86_64
+这样就安装好新版的svn了~!
+
+### 关闭iptables开机自启动
+`chkconfig iptables off`
+
+### linux ssh 连接另外一台 linux 
+```
+$ ssh -l liu 10.71.84.145   默认22端口
+
+$ ssh -l liu -p 202 10.71.84.145 
+```

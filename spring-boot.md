@@ -1,0 +1,77 @@
+### 问题：springboot应用只需要使用 java -jar xx.jar就可以运行一个嵌入式的tomcat，如果把它作为一个jenkins的任务，必然是自动运行的，通过publish over ssh插件，对远程机子执行启动的命令，这样会导致卡死jenkins的任务构建，日志直接打印在了jenkins构建任务的console中，所以要怎么把运行后台化呢？
+1. 通过`nohup **** & `的方式把linux进程后台化，`nohup /usr/local/java/jdk1.7.0_67/bin/java -jar /opt/html/portal-cc-tools-0.1.0-SNAPSHOT.jar > /opt/html/tools.log &`
+2. 关于如何自动关闭掉运行中的进程，请见另外一篇wiki → https://github.com/ptzhuf/learning/wiki/tomcat
+
+### spring security 无法登录
+1. spring security提供默认的用户名 user
+2. spring security启动的时候会在控制台中打印密码, 比如 
+```
+2015-04-03 11:20:26.583  INFO 7096 --- [ost-startStop-1] b.a.s.AuthenticationManagerConfiguration : 
+
+Using default security password: 253a9d6d-548e-479c-a755-5ee0406aaee6
+
+```
+3. 使用用户名密码在页面上登录.
+
+### spring-boot 项目打war包不使用web.xml发到tomcat访问404
+1. 修改pom, 1.1.9 以及以下支持7
+```
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<!-- Import dependency management from Spring Boot -->
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-parent</artifactId>
+				<version>1.1.9.RELEASE</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-war-plugin</artifactId>
+					<configuration>
+						<failOnMissingWebXml>false</failOnMissingWebXml>
+					</configuration>
+				</plugin>
+				<!-- Support our own plugin -->
+				<plugin>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-maven-plugin</artifactId>
+					<executions>
+						<execution>
+							<goals>
+								<goal>repackage</goal>
+							</goals>
+						</execution>
+					</executions>
+					<configuration>
+						<mainClass>${start-class}</mainClass>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+```
+2. Application启动类必须继承`SpringBootServletInitializer`, 并实现
+```
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+        return application.sources(ModuleMngApplication.class);
+    }
+```
+
+http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#howto-create-a-deployable-war-file
