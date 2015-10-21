@@ -115,3 +115,7 @@ import cucumber.api.junit.Cucumber;
 public class RunCucumberTest {
 }
 ```
+
+### springboot+cucumber+dbunit+springtestdbunit遭遇 Annotations differs on glue classes found
+1. 分析:在Stepdef类上加上`@DatabaseSetup(type = DatabaseOperation.CLEAN_INSERT, value = "createApp.xml")`运行时报错了, 跟踪源代码发现在cucumber-spring的类`SpringFactory.checkAnnotationsEqual`里比较了多个Stepdef类的annotation数量(傻逼吧), 必须要一样多才能通过检查...................
+2. 解决: 随便在少annotation的Stepdef类上加点什么annotation(!-_-)
