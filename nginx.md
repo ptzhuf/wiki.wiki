@@ -35,7 +35,7 @@ server {
 ### centos 7 安装nginx
 1. 解压tar.gz包到文件夹中
 2. `./configure`
-```
+``` nginx
   nginx path prefix: "/usr/local/nginx"
   nginx binary file: "/usr/local/nginx/sbin/nginx"
   nginx configuration prefix: "/usr/local/nginx/conf"
@@ -68,7 +68,7 @@ server {
 ```
 
 ### nginx 限制ip访问
-```
+``` nginx
         server
         {
         listen 80;
@@ -80,7 +80,7 @@ server {
         }
 ```
 ### nginx 负载均衡
-```
+``` nginx
     upstream tomatoserver{
         ip_hash;
         server localhost:8081 weight=1;
