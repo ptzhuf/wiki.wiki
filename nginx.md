@@ -124,3 +124,15 @@ server {
 4. 配置nginx `./configure --add-module=/opt/nginx_upstream_check_module-0.3.0`
 5. 编译安装 `make && make install`
 6. 查看安装信息 `nginx -V`
+
+### nginx 配置 nginx_upstream_check_module模块
+1. 在http中的upstream里加上`check interval=3000 rise=1 fall=3 timeout=1000 type=http;` 通过http请求检查
+2. 加上 `check_http_send "HEAD /tomato-tv/front/home/100080001 HTTP/1.0\r\n\r\n";` 表示向 对应的地址发送请求
+3. 加上 `check_http_expect_alive http_2xx http_3xx http_5xx;` 因为我们的后端进行了全加密head, 但是检查模块里加不上自定义的head, 所以这里只好让 5xx的错误也认定为实例是正常运行的了.
+4. 加上 nginx 的实例状态查看请求地址
+``` nginx
+        location /ngstatus {
+                check_status;
+                access_log off;
+        }
+```
