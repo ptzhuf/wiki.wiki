@@ -108,3 +108,7 @@ server {
         }
     }
 ```
+
+### nginx 监听非80端口, 丢失端口, 登录后跳转到80端口
+1. 如果nginx的监听端口不是默认的80端口，改为其他非80端口后，后端服务tomcat中的request.getServerPort()方法无法获得正确的端口号，仍然返回到80端口。在response.sendRedirect()时，客户端可能无法获得正确的重定向URL。
+2. 在location中注意加上端口号 `proxy_set_header Host $host:8080;`
