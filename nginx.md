@@ -116,3 +116,11 @@ server {
 ### nginx 查看安装了哪一些模块
 1. nginx -V
 2. 如果额外安装了一些模块 会显示 `configure arguments: --add-module=/opt/nginx_upstream_check_module-0.3.0`
+
+### nginx 增加 nginx_upstream_check_module模块(心跳检查)
+1. 下载模块包 `wget https://github.com/yaoweibin/nginx_upstream_check_module/archive/v0.3.0.tar.gz`
+2. 解压 ` tar -zxf v0.3.0.tar.gz `
+3. 添加补丁 ` patch -p1 < ../../nginx_upstream_check_module-0.3.0/check_1.5.12+.patch `
+4. 配置nginx `./configure --add-module=/opt/nginx_upstream_check_module-0.3.0`
+5. 编译安装 `make && make install`
+6. 查看安装信息 `nginx -V`
