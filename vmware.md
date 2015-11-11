@@ -71,3 +71,7 @@ http://gmt-24.net/archives/1073
 ### vmware虚拟机与主机同步
 1. 选中需要同步的主机，右键“setting”-->"Options"里面选择“Vmware Tools”,将时间同步那个选项打钩，时间同步完成。
 2. 安装vmtools重启虚拟机
+
+### 虚拟机中centos7 提示有线电缆断开
+1. 查看vmware是否是NAT 共享主机ip
+2. 打开serviecs.msc 打开vmware DHCP服务与vmware NAT 服务
