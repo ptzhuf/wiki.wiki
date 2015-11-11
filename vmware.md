@@ -68,6 +68,9 @@ http://pangge.blog.51cto.com/6013757/1294026
 
 http://gmt-24.net/archives/1073
 
+### 安装vmware-tools The path "" is not a valid path to the 3.10.0-229.4.2.el7.x86_64 kernel headers.
+http://www.bubuko.com/infodetail-903317.html
+
 ### vmware虚拟机与主机同步
 1. 选中需要同步的主机，右键“setting”-->"Options"里面选择“Vmware Tools”,将时间同步那个选项打钩，时间同步完成。
 2. 安装vmtools重启虚拟机
