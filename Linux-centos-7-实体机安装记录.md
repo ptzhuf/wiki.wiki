@@ -36,3 +36,7 @@
 2. 自定义快捷键
 3. 名称随便写'terminal' 命令'gnome-terminal' 确定
 4. 点击新的快捷键修改快捷键 比如 win + t
+
+### 安装chrome
+1. 进入http://www.google.cn/chrome/ 下载rpm包 https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm 到`/opt`下
+2. 如果使用 `rpm -ivh `方式安装会报错 `lsb >= 4.0 被 google...需要`, 所以我们使用 `yum localinstall `的方式让yum自己来解决依赖问题.
