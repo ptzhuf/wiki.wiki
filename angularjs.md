@@ -3,7 +3,7 @@
 2. 安装python , 如果不是minimal一般会自带一个 python 2.7, 不要用3.0+ 部分npm module会出问题
 3. 安装karma(angularjs集成测试工具) `npm install -g karma`
 4. 安装karma-jasmine `npm install -g karma-jasmine`
-5. 安装chrome launcher `npm install -g karma-chrome-launcher `
+5. 安装chrome launcher `npm install -g karma-chrome-launcher `(如果运行不了, 可以考虑用火狐毕竟google不提供centos支持了... `npm install -g karma-firefox-launcher`)
 6. 安装chrome 见https://github.com/ptzhuf/wiki/wiki/Linux-centos-7-%E5%AE%9E%E4%BD%93%E6%9C%BA%E5%AE%89%E8%A3%85%E8%AE%B0%E5%BD%95#%E5%AE%89%E8%A3%85chrome
 7. 这样就基本完成了 angularjs的开发运行环境.(你还可以下载一个ide)
 
