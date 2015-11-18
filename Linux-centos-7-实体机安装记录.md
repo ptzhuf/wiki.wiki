@@ -43,3 +43,8 @@
 
 ### 安装远程桌面 tiger vnc
 http://www.bkjia.com/Windowsjc/1047026.html
+
+### 设置静态ip
+1. 如果是使用 NetManager的服务, 那么光是修改网络配置是不够的, 这里选择关闭掉 NetManager `systemctl stop Netmanager`
+2. 可以通过界面直接修改ip或者通过配置文件
+3. 重启network服务 ` systemctl restart network `
