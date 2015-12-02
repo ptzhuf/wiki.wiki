@@ -75,3 +75,12 @@ Using default security password: 253a9d6d-548e-479c-a755-5ee0406aaee6
 ```
 
 http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#howto-create-a-deployable-war-file
+
+### 打包使用maven的resources filter不生效
+在springboot 1.3以后:
+
+Maven resources filtering
+
+If you use the spring-boot-starter-parent, Maven tokens are only filtered using @ now. This prevents any Spring placeholders in your configuration (e.g. ${foo}) to be be expanded by the build.
+
+Concretely, if you are still using the standard format (i.e. ${project.version}) please migrate them (@project.version@) or override the maven-resources-plugin configuration.
