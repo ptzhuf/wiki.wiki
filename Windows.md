@@ -5,3 +5,4 @@ netsh int ip reset
 netsh winsock reset
 ipconfig/flushdns
 ```
+重启电脑
