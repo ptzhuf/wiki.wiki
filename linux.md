@@ -219,3 +219,55 @@ $ ssh -l liu 10.71.84.145   默认22端口
 
 $ ssh -l liu -p 202 10.71.84.145 
 ```
+### 使用expect处理远程交互脚本
+```
+# 清理掉/data/project下server对应的包
+rm -rf /data/project_apps/shijianke-server/*
+
+# 拷贝包到/data/project_apps/shijianke-server\
+currentTime=$(date +%Y%m%d%H%d)
+cp -f ${WORKSPACE}/shijianke-server/target/war/shijianke-server.war /data/project_apps/shijianke-server/shijianke-server_${currentTime}.war
+
+expect -c " 
+           spawn ssh tomcat@192.168.5.153;
+           expect {
+               yes/no { send \"yes\r\"; exp_continue }
+               *assword* { send \"a\r\" }
+           } ;
+           expect tomcat@*   { send \" rm -rf /data/project_apps/shijianke-server/*.war \r\" }  ;
+           expect tomcat@*   { send \" ls -l /data/project_apps/shijianke-server/ \r\" }  ;
+           expect tomcat@*   { send exit\r } ;
+           expect 100% ;
+           expect eof ;
+       "
+expect -c "
+           set timeout -1;
+           spawn scp -P 22 /data/project_apps/shijianke-server/shijianke-server_${currentTime}.war tomcat@192.168.5.153:/data/project_apps/shijianke-server/  ;
+           expect {
+               yes/no { send \"yes\r\"; exp_continue }
+               *assword* { send \"a\r\" }
+           } ;
+           expect user@*   {send \" ls -l \r\" }  ;
+           expect user@*  { send exit\r } ;
+           expect 100% ;
+           expect eof ;
+       "
+
+expect -c " 
+           spawn ssh tomcat@192.168.5.153;
+           expect {
+               yes/no { send \"yes\r\"; exp_continue }
+               *assword* { send \"a\r\" }
+           } ;
+           expect tomcat@*   { send \" cd /data/server/apache-tomcat-7.0.57_8004/ \r\" }  ;
+           expect tomcat@*   { send \" ./deploy.sh \r\" }  ;
+           expect tomcat@*   { send \" ls \r\" } ;
+           expect tomcat@*   { send \" sleep 20 \r\" } ;
+           expect tomcat@*   { send exit\r } ;
+           expect 100% ;
+           expect eof ;
+       "
+sleep 20
+# exit
+
+```
