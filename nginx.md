@@ -136,3 +136,12 @@ server {
                 access_log off;
         }
 ```
+
+### nginx 清理日志
+1. 备份日志 cp xxx xxxbak.log
+2. true>access.log 清空日志
+
+或者使用 mv方式避免cp太久..., kill -USR1 `ps axu | grep "nginx: master process" | grep -v grep | awk '{print $2}'` 向 Nginx 主进程发送 USR1 信号，重新打开日志文件
+
+http://www.webyang.net/Html/web/article_266.html
+http://zhangge.net/4152.html
