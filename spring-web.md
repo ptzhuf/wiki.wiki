@@ -127,3 +127,5 @@ public class SimpleCORSFilter implements Filter {
 1. 错误信息: `Failed to convert property value of type 'java.lang.String' to required type 'org.springframework.web.multipart.MultipartFile' for property 'logo'; nested exception is java.lang.IllegalStateException: Cannot convert value of type [java.lang.String] to required type [org.springframework.web.multipart.MultipartFile] for property 'logo': no matching editors or conversion strategy found`
 2. 错误原因分析: 后端中将文件字段logo封装在了一个form的DTO中, spring web在解析的时候通过传上来的值判断要解析成什么类型的dto对象中的字段. 因为logo的值是 undefined, spring web认为这是一个字符串, 和目标类型不匹配, 所以报错.
 3. 解决办法: 将logo字段单独提取出来放到controller的 method param里. spring在遇到到的时候会直接通过 multipartfile的解析器来处理, 能够有效滤掉undefined解析成字符串导致类型不匹配的问题.
+
+### PUT 的body 为空
