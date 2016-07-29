@@ -129,3 +129,4 @@ public class SimpleCORSFilter implements Filter {
 3. 解决办法: 将logo字段单独提取出来放到controller的 method param里. spring在遇到到的时候会直接通过 multipartfile的解析器来处理, 能够有效滤掉undefined解析成字符串导致类型不匹配的问题.
 
 ### PUT 的body 为空
+http://docs.spring.io/spring/docs/current/spring-framework-reference/html/mvc.html#mvc-ann-form-urlencoded-data
