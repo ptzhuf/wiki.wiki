@@ -143,5 +143,19 @@ server {
 
 或者使用 mv方式避免cp太久..., kill -USR1 `ps axu | grep "nginx: master process" | grep -v grep | awk '{print $2}'` 向 Nginx 主进程发送 USR1 信号，重新打开日志文件
 
+``` bash
+#!/bin/bash
+#初始化
+LOGS_PATH='/data/nginx/nginx-1.6.2/logs/'
+YESTERDAY=$(date -d "yesterday" +%Y-%m-%d)
+#按天切割日志
+mv ${LOGS_PATH}/access.log ${LOGS_PATH}/access_${YESTERDAY}.log
+#向 Nginx 主进程发送 USR1 信号，重新打开日志文件，否则会继续往mv后的文件写内容，导致切割失败.
+kill -USR1 `ps axu | grep "nginx: master process" | grep -v grep | awk '{print $2}'`
+#删除7天前的日志
+cd ${LOGS_PATH}
+find . -mtime +7 -name "*20[1-9][3-9]*" | xargs rm -f
+exit 0
+```
 http://www.webyang.net/Html/web/article_266.html
 http://zhangge.net/4152.html
