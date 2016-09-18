@@ -46,3 +46,11 @@ UI: Search
 
 ### 无法为用户添加角色, 提示id不可用
 1. 原因是角色的ID里存在特殊符号 , 比如 `&` 号, 删除特殊符号后正常
+
+### nexus 3
+nexus 3 不能使用root用户
+```
+useradd nexus
+su - nexus
+bin/nexus start
+```
