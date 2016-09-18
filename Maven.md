@@ -34,3 +34,11 @@ mvn archetype:generate -DarchetypeCatalog=http://nexus.sdp.nd/nexus/content/repo
         <mirrorOf>central</mirrorOf>
     </mirror>
 ```
+
+### nexus 3
+nexus 3 不能使用root用户
+```
+useradd nexus
+su - nexus
+bin/nexus start
+```
