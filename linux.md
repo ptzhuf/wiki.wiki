@@ -271,3 +271,6 @@ sleep 20
 # exit
 
 ```
+
+### linux 安装nc
+nc的全称是 nmap-ncat， 所以安装应该是 `yum install nmap-ncat`
