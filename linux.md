@@ -275,7 +275,7 @@ sleep 20
 ### linux 安装nc
 nc的全称是 nmap-ncat， 所以安装应该是 `yum install nmap-ncat`
 
-### 安装openjdk, 设置环境变量
+### centos 安装openjdk, 设置环境变量
 如果是带有java环境的centos系统, 安装后是有 jre的, 它的位置在 `/usr/lib/jvm`. ll后可以看到
 ``` bash
 drwxr-xr-x. 4 root root 95 Oct 31 20:05 java-1.7.0-openjdk-1.7.0.91-2.6.2.3.el7.x86_64
