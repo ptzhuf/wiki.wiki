@@ -274,3 +274,26 @@ sleep 20
 
 ### linux 安装nc
 nc的全称是 nmap-ncat， 所以安装应该是 `yum install nmap-ncat`
+
+### 安装openjdk, 设置环境变量
+如果是带有java环境的centos系统, 安装后是有 jre的, 它的位置在 `/usr/lib/jvm`. ll后可以看到
+``` bash
+drwxr-xr-x. 4 root root 95 Oct 31 20:05 java-1.7.0-openjdk-1.7.0.91-2.6.2.3.el7.x86_64
+lrwxrwxrwx. 1 root root 32 Nov  1 11:26 java-1.8.0 -> /etc/alternatives/java_sdk_1.8.0
+lrwxrwxrwx. 1 root root 40 Nov  1 11:26 java-1.8.0-openjdk -> /etc/alternatives/java_sdk_1.8.0_openjdk
+drwxr-xr-x. 7 root root 63 Nov  1 11:26 java-1.8.0-openjdk-1.8.0.111-1.b15.el7_2.x86_64
+lrwxrwxrwx. 1 root root 34 Nov  1 11:26 java-openjdk -> /etc/alternatives/java_sdk_openjdk
+lrwxrwxrwx. 1 root root 21 Nov  1 11:22 jre -> /etc/alternatives/jre
+lrwxrwxrwx. 1 root root 27 Oct 31 20:06 jre-1.7.0 -> /etc/alternatives/jre_1.7.0
+lrwxrwxrwx. 1 root root 35 Oct 31 20:06 jre-1.7.0-openjdk -> /etc/alternatives/jre_1.7.0_openjdk
+lrwxrwxrwx. 1 root root 50 Oct 31 20:05 jre-1.7.0-openjdk-1.7.0.91-2.6.2.3.el7.x86_64 -> java-1.7.0-openjdk-1.7.0.91-2.6.2.3.el7.x86_64/jre
+lrwxrwxrwx. 1 root root 27 Nov  1 11:22 jre-1.8.0 -> /etc/alternatives/jre_1.8.0
+lrwxrwxrwx. 1 root root 35 Nov  1 11:22 jre-1.8.0-openjdk -> /etc/alternatives/jre_1.8.0_openjdk
+lrwxrwxrwx. 1 root root 51 Nov  1 11:22 jre-1.8.0-openjdk-1.8.0.111-1.b15.el7_2.x86_64 -> java-1.8.0-openjdk-1.8.0.111-1.b15.el7_2.x86_64/jre
+lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_openjdk
+```
+1. 更新jdk `yum update java-1.8.0-openjdk.x86_64`
+2. 安装开发工具devel `yum install java-1.8.0-openjdk-devel.x86_64`
+3. 配置环境变量 `vim /etc/profile`   `export JAVA_HOME=/usr/lib/jvm/java``export PATH=$PATH:$JAVA_HOME/bin`
+4. 执行环境变量 `export JAVA_HOME=/usr/lib/jvm/java``export PATH=$PATH:$JAVA_HOME/bin`
+结束
