@@ -69,3 +69,6 @@ mysql> show variables like '%char%';
 7. 关闭重启mysql service
 8. 如果遇到重启失败, 则多尝试几次上述步骤, 或者删除iblogfile之类的日志文件.
 9. 启动成功后, 如果数据库中表不对, 数据有错误, 可删除全数据库, 重新创建, 并导入之前第5中备份好的数据库.
+
+### expected Identifier 问题
+各种奇怪的问题请检查下domain类是不是使用了mysql的关键字.比如 current_time
