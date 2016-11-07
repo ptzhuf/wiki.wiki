@@ -84,3 +84,33 @@ Maven resources filtering
 If you use the spring-boot-starter-parent, Maven tokens are only filtered using @ now. This prevents any Spring placeholders in your configuration (e.g. ${foo}) to be be expanded by the build.
 
 Concretely, if you are still using the standard format (i.e. ${project.version}) please migrate them (@project.version@) or override the maven-resources-plugin configuration.
+
+### 怎么添加String to ZonedDateTime的支持
+方法1:
+```
+package com.taoqi.car.config;
+
+import com.taoqi.car.domain.util.JSR310DateConverters;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.format.FormatterRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+
+/**
+ * 添加ZonedDateTime的装换配置.
+ * Created by ptzhuf on 2016/11/7.
+ */
+@Configuration
+public class ZonedDateTimeConfiguration extends WebMvcConfigurerAdapter {
+
+    @Override
+    public void addFormatters(FormatterRegistry registry) {
+        registry.addConverter(new JSR310DateConverters.StringToZonedDateTimeConverter());
+    }
+}
+```
+方法2: 在字段上加注解
+```
+import org.springframework.format.annotation.DateTimeFormat;
+import static org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME;
+    @DateTimeFormat(iso = DATE_TIME)
+```
