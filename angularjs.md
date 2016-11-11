@@ -32,7 +32,7 @@
 4. 执行`karma start karma.config.js` 就可以自动运行测试代码了. 可以打开 http://localhost:9876 看看karma是否运行成功.在控制台里有提示测试用例的执行状况.
 
 ### angular js 上传文件
-`bower install angular-file-saver`
+`bower install angular-file-saver`</br>
 js:
 ```
 function Controller(FileSaver, Blob)
