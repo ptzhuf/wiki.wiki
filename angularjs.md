@@ -30,3 +30,23 @@
 2. 按照提示创建karma.config.js文件
 3. 注意修改karma.config.js文件, 要在files里包含所有需要的js, 按照顺序 'vendor/angular/angularjs_1.4.7_angular.min.js',            'test/vendor/angular/angular-mocks.js', 'src/**/*.js', 'test/unit/**/*.spec.js'
 4. 执行`karma start karma.config.js` 就可以自动运行测试代码了. 可以打开 http://localhost:9876 看看karma是否运行成功.在控制台里有提示测试用例的执行状况.
+
+### angular js 上传文件
+`bower install angular-file-saver`
+js:
+```
+function Controller(FileSaver, Blob)
+
+            $http({
+                url: '/car/api/cars/export',
+                method: "GET",
+                data: vm.queryData,
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                responseType: 'arraybuffer'
+            }).success(function (data, status, headers, config) {
+                var blob = new Blob([data], {type: "text/csv"});
+                FileSaver.saveAs(blob, "1.csv");//[headers('Content-Disposition').replace(/attachment;fileName=/, "")]);
+            });
+```
+
+
