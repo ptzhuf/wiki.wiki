@@ -29,8 +29,7 @@ rpm -e proftpd
 可以用`rpm -e --nodeps`强制卸载
 
 
-### linux 查看占用端口的进程
-1. netstat -apn | grep port
+### linux 查看占用端口的进程netstat -apn | grep port
 2. ps -ef | grep pid
 
 ### linux 查看当前路径
@@ -297,3 +296,8 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 3. 配置环境变量 `vim /etc/profile`   `export JAVA_HOME=/usr/lib/jvm/java``export PATH=$PATH:$JAVA_HOME/bin`
 4. 执行环境变量 `export JAVA_HOME=/usr/lib/jvm/java``export PATH=$PATH:$JAVA_HOME/bin`
 结束
+
+### linux 压缩解压war
+压缩: `jar   cvf   temp.war   */  .`
+
+解压: `jar xvf temp.war`
