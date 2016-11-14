@@ -159,3 +159,48 @@ exit 0
 ```
 http://www.webyang.net/Html/web/article_266.html
 http://zhangge.net/4152.html
+
+### tengine 或 nginx 手工链接安装
+``` bash
+# 下载pcre安装
+wget ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-8.39.tar.gz
+tar -zxf pcre-8.39.tar.gz
+cd pcre-8.39
+./configure
+make
+sudo make install
+cd ..
+
+# 下载zlib安装
+wget http://zlib.net/zlib-1.2.8.tar.gz
+tar -zxf zlib-1.2.8.tar.gz
+cd zlib-1.2.8
+./configure 
+make
+sudo make install
+cd ..
+
+# 下载openssl
+wget http://www.openssl.org/source/openssl-1.0.2f.tar.gz
+cd openssl-1.0.2f
+tar zxf openssl-1.0.2f.tar.gz 
+cd ..
+
+# 下载jemalloc
+wget https://github.com/jemalloc/jemalloc/releases/download/4.3.1/jemalloc-4.3.1.tar.bz2
+tar xjf jemalloc-4.3.1.tar.bz2 
+cd jemalloc-4.3.1/
+./configure 
+make
+make install
+cd ..
+
+# 下载安装nginx or tengine
+tar zxf tengine-2.1.2.tar.gz 
+cd tengine-2.1.2/
+./configure --prefix=/opt/nginx --with-openssl=../openssl-1.0.2f --with-jemalloc=../jemalloc-4.3.1
+make
+sudo make install
+
+```
+安装目录在 /opt/nginx下
