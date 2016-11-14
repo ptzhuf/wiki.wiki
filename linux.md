@@ -301,3 +301,7 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 压缩: `jar   cvf   temp.war   */  .`
 
 解压: `jar xvf temp.war`
+
+### linux tar xjf 失败
+报错 `bzip2: Cannot exec: No such file or directory` .
+使用 `yum install bzip2` 即可tar xjf解压
