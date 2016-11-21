@@ -33,6 +33,7 @@
             for (int i = 0; i < lines.size(); i++) {
                 String content = lines.get(i);
                 bodyRun.setText(content);
+                // word换行有问题, 不支持\n, 需要自己一行一行读, 主动添加换行
                 bodyRun.addCarriageReturn();
             }
             count++;
