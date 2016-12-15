@@ -114,3 +114,11 @@ import org.springframework.format.annotation.DateTimeFormat;
 import static org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME;
     @DateTimeFormat(iso = DATE_TIME)
 ```
+
+### 集群下的任务调度
+方法1: 使用aop+配置文件决定当前实例是否要启用schedule
+方法2: 直接使用 @Profile 配合
+```
+@Profile(value = Constants.SPRING_PROFILE_SCHEDULE)
+```
+@Profile决定了在active的profile匹配的时候才会实例化当前被注解的bean
