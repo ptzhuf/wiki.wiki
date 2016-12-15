@@ -73,3 +73,6 @@ Password: 5iveL!fe
 1. 修改配置文件 vi /var/opt/gitlab/nginx/conf/gitlab-http.conf 在location @gitlab下加上 `limit_rate 512k;`
 2. 重启nginx `/opt/gitlab/embedded/sbin/nginx -s reload -p /var/opt/gitlab/nginx/`
 3. 注意如果使用gitlab-ctl reconfigure 重新配置, 则此配置文件就会被 gitlab.rb生成的配置覆盖掉~!
+
+### gitlab developer无法push到master分支
+在工程的配置页`http://192.168.3.74/ptzhuf/wuxing/protected_branches` 里修改master的保护配置, 允许developer做merge与push
