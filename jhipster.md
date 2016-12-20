@@ -216,7 +216,7 @@ DiscoveryClient:
         }
     }
 ```
-依次进入`EurekaHealthCheckHandler.getHealthStatus()`→`CompositeHealthIndicator.health()`. 
+依次进入`EurekaHealthCheckHandler.getHealthStatus()`→`CompositeHealthIndicator.health()`, 在健康指示器中处理所有的health检查.<br/> 
 CompositeHealthIndicator:
 ``` java
 	@Override
@@ -225,6 +225,75 @@ CompositeHealthIndicator:
 		for (Map.Entry<String, HealthIndicator> entry : this.indicators.entrySet()) {
 			healths.put(entry.getKey(), entry.getValue().health());
 		}
+		// 关键
 		return this.healthAggregator.aggregate(healths);
 	}
 ```
+在默认情况下会有如下几个`indicator`:
+* discoveryClient
+* diskSpaceHealthIndicator
+* dbHealthIndicator
+* elasticsearchHealthIndicator
+* refreshScopeHealthIndicator
+* configServerHealthIndicator
+* hystrixHealthIndicator
+循环后进入聚合器.<br/>
+AbstractHealthAggregator:
+``` java
+	@Override
+	public final Health aggregate(Map<String, Health> healths) {
+		List<Status> statusCandidates = new ArrayList<Status>();
+		for (Map.Entry<String, Health> entry : healths.entrySet()) {
+			// 获取每个健康指示器的状态
+			statusCandidates.add(entry.getValue().getStatus());
+		}
+		// 聚合状态结果
+		Status status = aggregateStatus(statusCandidates);
+		Map<String, Object> details = aggregateDetails(healths);
+		return new Health.Builder(status, details).build();
+	}
+```
+在`OrderedHealthAggregator` 进行 aggregeteStatus聚合状态结果 <br/>
+OrderedHealthAggregator:
+``` java
+	@Override
+	protected Status aggregateStatus(List<Status> candidates) {
+		// Only sort those status instances that we know about
+		List<Status> filteredCandidates = new ArrayList<Status>();
+		for (Status candidate : candidates) {
+			// 过滤已有的状态
+			if (this.statusOrder.contains(candidate.getCode())) {
+				filteredCandidates.add(candidate);
+			}
+		}
+		// If no status is given return UNKNOWN
+		if (filteredCandidates.isEmpty()) {
+			return Status.UNKNOWN;
+		}
+		// Sort given Status instances by configured order
+		// 按照状态order排序, 关键调用.
+		Collections.sort(filteredCandidates, new StatusComparator(this.statusOrder));
+		return filteredCandidates.get(0);
+	}
+```
+在`StatusComparator`中进行状态排序<br/>
+StatusComparator:
+``` java
+	private class StatusComparator implements Comparator<Status> {
+
+		private final List<String> statusOrder;
+
+		StatusComparator(List<String> statusOrder) {
+			this.statusOrder = statusOrder; //[DOWN, OUT_OF_SERVICE, UP, UNKNOWN]
+		}
+
+		@Override
+		public int compare(Status s1, Status s2) {
+			int i1 = this.statusOrder.indexOf(s1.getCode());
+			int i2 = this.statusOrder.indexOf(s2.getCode());
+			return (i1 < i2 ? -1 : (i1 == i2 ? s1.getCode().compareTo(s2.getCode()) : 1));
+		}
+
+	}
+```
+根据`statusOrder`中的顺序[DOWN, OUT_OF_SERVICE, UP, UNKNOWN], 把list进行排序. 最终取得最糟糕的状态排在最前并返回给`DiscoveryClient`的`ApplicationInfoManager`
