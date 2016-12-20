@@ -191,3 +191,40 @@ InstanceInfoReplicator:
         }
     }
 ```
+在刷新实例信息中就会进行服务健康状态的检查.
+DiscoveryClient:
+``` java 
+    /**
+     * Refresh the current local instanceInfo. Note that after a valid refresh where changes are observed, the
+     * isDirty flag on the instanceInfo is set to true
+     */
+    void refreshInstanceInfo() {
+        applicationInfoManager.refreshDataCenterInfoIfRequired();
+        applicationInfoManager.refreshLeaseInfoIfRequired();
+
+        InstanceStatus status;
+        try {
+            // 关键调用.
+            status = getHealthCheckHandler().getStatus(instanceInfo.getStatus());
+        } catch (Exception e) {
+            logger.warn("Exception from healthcheckHandler.getStatus, setting status to DOWN", e);
+            status = InstanceStatus.DOWN;
+        }
+
+        if (null != status) {
+            applicationInfoManager.setInstanceStatus(status);
+        }
+    }
+```
+依次进入`EurekaHealthCheckHandler.getHealthStatus()`→`CompositeHealthIndicator.health()`. 
+CompositeHealthIndicator:
+``` java
+	@Override
+	public Health health() {
+		Map<String, Health> healths = new LinkedHashMap<String, Health>();
+		for (Map.Entry<String, HealthIndicator> entry : this.indicators.entrySet()) {
+			healths.put(entry.getKey(), entry.getValue().health());
+		}
+		return this.healthAggregator.aggregate(healths);
+	}
+```
