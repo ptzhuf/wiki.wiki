@@ -299,3 +299,31 @@ StatusComparator:
 根据`statusOrder`中的顺序[DOWN, OUT_OF_SERVICE, UP, UNKNOWN], 把list进行排序. 最终取得最糟糕的状态排在最前并返回给`DiscoveryClient`的`ApplicationInfoManager`
 
 **在整个源码跟踪的过程中, 我们发现我们的elasticsearchHealthIndicator是DOWN的, 这也就是导致我们服务最终被DOWN的主要原因**
+
+注:
+eureka client发送远程状态更新请求的部分代码<br/>
+com.netflix.discovery.DiscoveryClient:
+```
+    private synchronized void updateInstanceRemoteStatus() {
+        // Determine this instance's status for this app and set to UNKNOWN if not found
+        InstanceInfo.InstanceStatus currentRemoteInstanceStatus = null;
+        if (instanceInfo.getAppName() != null) {
+            Application app = getApplication(instanceInfo.getAppName());
+            if (app != null) {
+                InstanceInfo remoteInstanceInfo = app.getByInstanceId(instanceInfo.getId());
+                if (remoteInstanceInfo != null) {
+                    currentRemoteInstanceStatus = remoteInstanceInfo.getStatus();
+                }
+            }
+        }
+        if (currentRemoteInstanceStatus == null) {
+            currentRemoteInstanceStatus = InstanceInfo.InstanceStatus.UNKNOWN;
+        }
+
+        // Notify if status changed
+        if (lastRemoteInstanceStatus != currentRemoteInstanceStatus) {
+            onRemoteStatusChanged(lastRemoteInstanceStatus, currentRemoteInstanceStatus);
+            lastRemoteInstanceStatus = currentRemoteInstanceStatus;
+        }
+    }
+```
