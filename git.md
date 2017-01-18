@@ -18,7 +18,7 @@ password 13.54fds5
 </pre>
 
 ### Linux系统连接http协议的git避免重复输入账号密码的办法
-在~/下创建文件 .netrc写入如下内容
+在`~/`下创建文件 .netrc写入如下内容
 <pre>
 machine 172.168.25.214
 login 124547
