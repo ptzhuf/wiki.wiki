@@ -17,6 +17,14 @@ login 124547
 password 13.54fds5
 </pre>
 
+### Linux系统连接http协议的git避免重复输入账号密码的办法
+在~/下创建文件 .netrc写入如下内容
+<pre>
+machine 172.168.25.214
+login 124547
+password 13.54fds5
+</pre>
+
 ### 上传空文件夹到git仓库中
 1. 在linux下打开需要上传的多个空文件夹所在的父目录
 2. 输入 `find . -type d -empty -exec touch {}/.gitignore \;`
