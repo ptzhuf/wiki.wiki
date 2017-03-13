@@ -39,3 +39,18 @@ password 13.54fds5
 4. 执行`make prefix=/usr/local all` 如果报错 `cc not found` 则需要 `yum install gcc`, 如果报错`make[1]: *** [perl.mak] 错误 2`, 则需要安装`yum install perl-ExtUtils-MakeMaker`
 5. 执行`make prefix=/usr/local install`安装
 6. 执行`git --version` 测试是否安装成功, 如果提示`/usr/bin/git 不存在` 你可能需要重启`reboot`一下......
+
+### git 设置代理 & 取消代理
+
+``` bash
+git config --global https.proxy http://127.0.0.1:1080
+
+git config --global https.proxy https://127.0.0.1:1080
+
+git config --global --unset http.proxy
+
+git config --global --unset https.proxy
+
+
+npm config delete proxy
+```
