@@ -1,15 +1,15 @@
 ### spring cloud zuul 转发请求报错 java.lang.IllegalArgumentException: MIME type may not contain reserved characters 
-现象:<br/>
+**现象:**<br/>
     通过zuul代理请求到接口, 当用户请求的content-type为 `application/json; charset=utf-8`的时候后端就会报错`java.lang.IllegalArgumentException: MIME type may not contain reserved characters `
 
-版本:<br/>
+**版本:**<br/>
 ```
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-netflix</artifactId>
             <version>1.2.5.RELEASE</version>
 ```
 
-解决过程:<br/>
+**解决过程:**<br/>
     跟踪调试代码发现调用栈为 `SimpleHostRoutingFilter.forward`方法中进行了一次contentType的解析, 由于contentType的空格解析不对, 最后传入`ContentType.create`的时候被`valid`检测失败.
 
 SimpleHostRoutingFilter.forward:
@@ -73,7 +73,7 @@ ContentType.create:
 
 ```
 
-解决方案:
+**解决方案:**<br/>
     升级spring-cloud-netflix到1.2.6-RELEASE
 ```
             <groupId>org.springframework.cloud</groupId>
@@ -81,8 +81,8 @@ ContentType.create:
             <version>1.2.6.RELEASE</version>
 ```
 
-参考:
-https://github.com/spring-cloud/spring-cloud-netflix/issues/1649
-https://github.com/spring-cloud/spring-cloud-netflix/commit/d76bd84466616f53e5eee6879fee9a823d767841
-https://github.com/spring-cloud/spring-cloud-netflix/commit/ee953bef07034f88e352a7ebf938cbd345e2535e
-https://github.com/spring-cloud/spring-cloud-netflix/issues/1663
+**参考:**<br/>
+* https://github.com/spring-cloud/spring-cloud-netflix/issues/1649
+* https://github.com/spring-cloud/spring-cloud-netflix/commit/d76bd84466616f53e5eee6879fee9a823d767841
+* https://github.com/spring-cloud/spring-cloud-netflix/commit/ee953bef07034f88e352a7ebf938cbd345e2535e
+* https://github.com/spring-cloud/spring-cloud-netflix/issues/1663
