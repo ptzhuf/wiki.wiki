@@ -12,7 +12,7 @@
 **解决过程:**<br/>
     跟踪调试代码发现调用栈为 `SimpleHostRoutingFilter.forward`方法中进行了一次contentType的解析, 由于contentType的空格解析不对, 最后传入`ContentType.create`的时候被`valid`检测失败.
 
-SimpleHostRoutingFilter.forward:
+_SimpleHostRoutingFilter.forward:_
 ```
 		Map<String, Object> info = this.helper.debug(verb, uri, headers, params,
 				requestEntity);
@@ -52,7 +52,7 @@ SimpleHostRoutingFilter.forward:
 			// httpclient.getConnectionManager().shutdown();
 		}
 ```
-ContentType.create:
+_ContentType.create:_
 ```
     public static ContentType create(final String mimeType, final Charset charset) {
         final String normalizedMimeType = Args.notBlank(mimeType, "MIME type").toLowerCase(Locale.ROOT);
@@ -86,3 +86,5 @@ ContentType.create:
 * https://github.com/spring-cloud/spring-cloud-netflix/commit/d76bd84466616f53e5eee6879fee9a823d767841
 * https://github.com/spring-cloud/spring-cloud-netflix/commit/ee953bef07034f88e352a7ebf938cbd345e2535e
 * https://github.com/spring-cloud/spring-cloud-netflix/issues/1663
+
+可以通过参考文章里看到, 大神也是会犯错啊, 原来没错的, 为了解决问题1, 导致出现了这个文章里的问题, 最后又修复了....
