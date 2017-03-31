@@ -162,6 +162,10 @@ http://zhangge.net/4152.html
 
 ### tengine 或 nginx 手工链接安装
 ``` bash
+# 必备环境
+yum install -y gcc gcc-c++
+yum install -y bzip2
+
 # 下载pcre安装
 wget ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-8.39.tar.gz
 tar -zxf pcre-8.39.tar.gz
@@ -182,8 +186,8 @@ cd ..
 
 # 下载openssl
 wget http://www.openssl.org/source/openssl-1.0.2f.tar.gz
-cd openssl-1.0.2f
 tar zxf openssl-1.0.2f.tar.gz 
+cd openssl-1.0.2f
 cd ..
 
 # 下载jemalloc
@@ -196,8 +200,8 @@ make install
 cd ..
 
 # 下载安装nginx or tengine
-tar zxf tengine-2.1.2.tar.gz 
-cd tengine-2.1.2/
+tar zxf tengine-2.2.0.tar.gz 
+cd tengine-2.2.0/
 ./configure --prefix=/opt/nginx --with-openssl=../openssl-1.0.2f --with-jemalloc=../jemalloc-4.3.1
 make
 sudo make install
