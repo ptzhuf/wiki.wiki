@@ -208,3 +208,12 @@ sudo make install
 
 ```
 安装目录在 /opt/nginx下
+
+### nginx 无法转发 header
+header name 在有下划线的情况下会被nginx忽略掉. 因为nginx要避免在转给CGI的时候出现歧义, 然而java程序并不用什么CGI傻逼. so, 尽管放心的开启吧
+```
+http {
+    underscores_in_headers on | off;
+}
+```
+http://nginx.org/en/docs/http/ngx_http_core_module.html#underscores_in_headers
