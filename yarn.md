@@ -16,7 +16,7 @@ yarn cache clean
 
 运行这个命令会清除本地缓存。下次运行 yarn 或 yarn install 将会重新占用缓存。
 
-###　改变 yarn 缓存路径
+### 改变 yarn 缓存路径
 
 设置 cache-folder 来配置缓存目录。
 
