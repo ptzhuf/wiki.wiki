@@ -1,3 +1,9 @@
+### yo 文件名、目录名或卷标语法不正确
+修改 window的 path配置. 把C:\Users\win7\AppData\Local\Yarn\config\global\node_modules\.bin 加到
+D:\Program Files\nodejs\; nodejs的path前面, 这样才能正确识别到正确的 yo.cmd.
+
+~\\AppData\Local\Yarn\config\global\node_modules\.bin下的yo.cmd是正确的
+
 ### yarn 常用指令
 ```
 yarn cache ls
