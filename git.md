@@ -54,3 +54,9 @@ git config --global --unset https.proxy
 
 npm config delete proxy
 ```
+
+### git 强行回滚远程仓库
+1. 本地reset到需要回滚到的版本
+2. git add -A
+3. git stash
+4. git push -f origin release/v1.0.1_shouchebangding:release/v1.0.1_shouchebangding
