@@ -313,4 +313,4 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 1. `ps hH p <pid> | wc -l`
 2. `cat /proc/<pid>/status` 底下的  Threads
 
-[http://os.51cto.com/art/201509/491728.htm|参考]
+[参考](http://os.51cto.com/art/201509/491728.htm)
