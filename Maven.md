@@ -2,11 +2,11 @@
 把同名包打在不同的目录中
 
 1. 配置pom properties
-<pre>`
+```
 	<properties>
 		<war-outputDirectory></war-outputDirectory>
 	</properties>
-`</pre>
+```
 2. 配置pom war plugin
 <pre>`
 	<configuration>
