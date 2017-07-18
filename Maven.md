@@ -47,3 +47,10 @@ bin/nexus start
 `mvn deploy:deploy-file -Dfile=E:/temp/lib/alipay-sdk-java20161129201425.jar -DgroupId=alipay-sdk-java -DartifactId=alipay-sdk-java -Dversion=20161129201425 -Dpackaging=jar -Durl=http://internal.nexus.taoqicar.com/repository/thirdparty/ -DrepositoryId=thirdparty`
 
 在settings中必须配置了对应 repositoryId的 server的 username 与 password
+```
+	<server>
+		<id>thirdparty</id>
+		<username>admin</username>
+		<password>admin123</password>
+	</server>
+```
