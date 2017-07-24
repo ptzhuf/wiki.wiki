@@ -309,8 +309,11 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 ### 下载oracle jdk
 `wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u112-b15/jdk-8u112-linux-x64.tar.gz`
 
-### linux 查看进程启动的线程数(两种)
+### linux 查看进程启动的线程数(3种)
 1. `ps hH p <pid> | wc -l`
 2. `cat /proc/<pid>/status` 底下的  Threads
-
+3. `top Hp <pid>` 上方信息中有统计线程数
 [参考](http://os.51cto.com/art/201509/491728.htm)
+
+### centos设置静态IP
+[参考](https://www.ytyzx.org/index.php/%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AELinux%E8%8E%B7%E5%8F%96%E5%8A%A8%E6%80%81%E5%8F%8A%E9%9D%99%E6%80%81IP%E5%9C%B0%E5%9D%80)
