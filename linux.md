@@ -317,3 +317,6 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 
 ### centos设置静态IP
 [参考](https://www.ytyzx.org/index.php/%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AELinux%E8%8E%B7%E5%8F%96%E5%8A%A8%E6%80%81%E5%8F%8A%E9%9D%99%E6%80%81IP%E5%9C%B0%E5%9D%80)
+
+### linux centos 扩展磁盘空间
+[参考](http://blog.csdn.net/evandeng2009/article/details/49814097)
