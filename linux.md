@@ -326,7 +326,7 @@ lrwxrwxrwx. 1 root root 29 Nov  1 11:22 jre-openjdk -> /etc/alternatives/jre_ope
 1. 安装tcpdump `yum install -y tcpdump`
 2. 执行监听命令 `tcpdump -i eth1  'tcp port 8086 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)' -w abc.cap`
 
-** 说明: **
+**说明: **
 tcpdump tcp -i eth1 -t -s 0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 -w ./target.cap
 (1)tcp: ip icmp arp rarp 和 tcp、udp、icmp这些选项等都要放到第一个参数的位置，用来过滤数据报的类型
 (2)-i eth1 : 只抓经过接口eth1的包
