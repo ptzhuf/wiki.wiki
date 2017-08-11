@@ -330,7 +330,9 @@ com.netflix.discovery.DiscoveryClient:
 
 
 ### 网关zuul 调用服务超时, 最后返回200到response里
-原因: 默认jhipster是用undertow做容器, undertow默认情况下要求传入的 request response都是标准的 ServletRequestWrapper子类, 然而这里zuul偏偏就是用的自定义的, 而不是标准继承的. 所以最后会抛出一个非法参数异常.
+原因:
+
+ 默认jhipster是用undertow做容器, undertow默认情况下要求传入的 request response都是标准的 ServletRequestWrapper子类, 然而这里zuul偏偏就是用的自定义的, 而不是标准继承的. 所以最后会抛出一个非法参数异常.
 
 本身zuul的错误信息是放在request的header里, 交给容器, 容器再写入到response里. 可是由于发生了上面的异常, 最后容器没有能成功修改response. 所以最后返回给页面的信息就是默认的200.
 
@@ -353,3 +355,5 @@ com.netflix.discovery.DiscoveryClient:
     }
 
 ```
+[参考](https://stackoverflow.com/questions/31905412/error-in-zuul-senderrorfilter-during-forward)
+源码跟踪建议从SendErrorFilter开始.
