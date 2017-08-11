@@ -327,3 +327,29 @@ com.netflix.discovery.DiscoveryClient:
         }
     }
 ```
+
+
+### 网关zuul 调用服务超时, 最后返回200到response里
+原因: 默认jhipster是用undertow做容器, undertow默认情况下要求传入的 request response都是标准的 ServletRequestWrapper子类, 然而这里zuul偏偏就是用的自定义的, 而不是标准继承的. 所以最后会抛出一个非法参数异常.
+
+本身zuul的错误信息是放在request的header里, 交给容器, 容器再写入到response里. 可是由于发生了上面的异常, 最后容器没有能成功修改response. 所以最后返回给页面的信息就是默认的200.
+
+解决方案:
+
+在springboot下添加一个配置, 设置 allowNonStandardWrappers为true即可.
+```
+
+    /**
+     * 修改undertow容器, 支持非标准的 ServletRequestWrapper与 ServletResponseWrapper.
+     * 解决zuul使用非标准的导致服务超时时候返回异常进入到undertow包装的时候出问题. 最后返回200.
+     *
+     * @return
+     */
+    @Bean
+    public UndertowEmbeddedServletContainerFactory embeddedServletContainerFactory() {
+        UndertowEmbeddedServletContainerFactory factory = new UndertowEmbeddedServletContainerFactory();
+        factory.addDeploymentInfoCustomizers((UndertowDeploymentInfoCustomizer) deploymentInfo -> deploymentInfo.setAllowNonStandardWrappers(true));
+        return factory;
+    }
+
+```
