@@ -339,7 +339,7 @@ com.netflix.discovery.DiscoveryClient:
 解决方案:
 
 在springboot下添加一个配置, 设置 allowNonStandardWrappers为true即可.
-```
+``` java
 
     /**
      * 修改undertow容器, 支持非标准的 ServletRequestWrapper与 ServletResponseWrapper.
