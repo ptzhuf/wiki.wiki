@@ -10,8 +10,8 @@
 1. 下载win 7 旗舰版 [迅雷下载地址](thunder://QUFodHRwOi8vZC53MTB6ai5jb20vd2luNy9XaW43X1NQMV9YNjRfQXpiX05ldy5pc29aWg==/
 )
 2. 制作U盘启动盘
-2.1. 通过ultraISO 加载(文件→打开)win7 iso镜像
-2.2. 启动→写入硬盘映像, 选择U盘
+	2.1. 通过ultraISO 加载(文件→打开)win7 iso镜像
+	2.2. 启动→写入硬盘映像, 选择U盘
 2.3. 格式化
 2.4. 写入
 3. 按照上面一条, 启动电脑, 进入U盘启动
