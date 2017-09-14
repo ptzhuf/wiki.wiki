@@ -127,6 +127,7 @@ import static org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME
 
 ### 使用@ConfigurationProperties 启动时候提示找不到对应的bean
 ```No qualifying bean of type 'com.example.demo.RestTeamplateFactoryProperties' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}```
+
 实际原因是 没有扫描到 properties的bean. 有两种方法解决:
 1. 在properties属性上加入@Component或者@Configuration
 2. 在main类上添加注解 @EnableConfigurationProperties({A.class, B.class, .....})
