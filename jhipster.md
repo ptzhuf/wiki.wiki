@@ -357,3 +357,10 @@ com.netflix.discovery.DiscoveryClient:
 ```
 [参考](https://stackoverflow.com/questions/31905412/error-in-zuul-senderrorfilter-during-forward)
 源码跟踪建议从SendErrorFilter开始.
+
+
+### yarn 设置
+1. yarn 设置私服 `yarn config set registry https://registry.npm.taobao.org`
+2. yarn 本地缓存路径: `yarn config set cache-folder D:\workspace\cache\yarn_cache`
+3. 设置 ng 使用 yarn 管理包: `ng set --global packageManager=yarn`
+
