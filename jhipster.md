@@ -363,4 +363,4 @@ com.netflix.discovery.DiscoveryClient:
 1. yarn 设置私服 `yarn config set registry https://registry.npm.taobao.org`
 2. yarn 本地缓存路径: `yarn config set cache-folder D:\workspace\cache\yarn_cache`
 3. 设置 ng 使用 yarn 管理包: `ng set --global packageManager=yarn`
-
+4. 有时候 yarn虽然提示了 timeout, 但是后台似乎还在下载, 一会儿再泡就正常了..........
