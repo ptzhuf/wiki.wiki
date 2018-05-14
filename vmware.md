@@ -78,3 +78,7 @@ http://www.bubuko.com/infodetail-903317.html
 ### 虚拟机中centos7 提示有线电缆断开
 1. 查看vmware是否是NAT 共享主机ip
 2. 打开serviecs.msc 打开vmware DHCP服务与vmware NAT 服务
+
+### popos 安装vmwaretool
+1. sudo apt install open-vm-tools
+2. sudo apt install open-vm-toolsdesktop     (桌面应用需要)
