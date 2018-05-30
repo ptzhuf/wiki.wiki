@@ -26,3 +26,5 @@ Note: Ubuntu 17.04 comes with cmdtest installed by default. If you’re getting 
 If using nvm you can avoid the node installation by doing:
 
 sudo apt-get install --no-install-recommends yarn
+
+sudo yarn config set registry https://registry.npm.taobao.org
