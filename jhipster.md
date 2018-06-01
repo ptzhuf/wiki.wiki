@@ -364,3 +364,11 @@ com.netflix.discovery.DiscoveryClient:
 2. yarn 本地缓存路径: `yarn config set cache-folder D:\workspace\cache\yarn_cache`
 3. 设置 ng 使用 yarn 管理包: `ng set --global packageManager=yarn`
 4. 有时候 yarn虽然提示了 timeout, 但是后台似乎还在下载, 一会儿再泡就正常了..........
+
+### jhipster 5.0.1beta下 idea启动异常java.lang.ClassFormatError: springfox/documentation/builders/ParameterMerger   crash
+1. 在pom.xml下删除swagger相关
+2. 在application.yml下删除swagger相关
+3. 在application-dev.yml下删除swagger相关
+分析应该是swagger与springboot2的兼容问题导致的。
+
+
