@@ -54,3 +54,12 @@ useradd nexus
 su - nexus
 bin/nexus start
 ```
+
+### nexus 3 启动失败查错
+nexus 3 通过`bin/nexus start` 启动失败，无任何日志，控制台只有`Starting nexus`。通过`bin/nexus run` 启动成功。（因为是特殊情况日志不会进入到`${karaf.home}/data/log/`底下.
+1. 通过查看`bin/nexus`的命令文件,找到其中有一个`start-launchd`和`start`对比它去掉了`nohup  ...  > /dev/null 2>&1 &`.所以是可以输出真实日志到控制台的.   所以我们运行`bin/nexus start-launchd`
+2. 执行`bin/nexus start-launchd`控制台提示`Could not delete id file /tmp/i4jdaemon__opt_nexus-3.0.2-02_bin_nexus. Aborting.` 看到这个提示基本就是文件的访问权限问题了, 所以我们只要到对应目录下找到相应文件进行赋权即可 `chown -R nexus *`
+3. 感想
+```
+因为此前就有同事使用了root用户来启动nexus,导致了大量的文件写权限被修改,调整了很多地方. 所以请勿使用root用户启动nexus!!! 另外nexus命令中的start和run还是有区别的(如这个场景里是否有对tmp下的文件进行清理的动作),在这个场景中就无法测试出问题来. 还有没有其他的区别就不得而知了, 需要去跟踪com.install4j.runtime.launcher.UnixLauncher的源代码
+```
