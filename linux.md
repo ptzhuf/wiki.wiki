@@ -336,3 +336,5 @@ tcpdump tcp -i eth1 -t -s 0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 
 (6)dst port ! 22 : 不抓取目标端口是22的数据包
 (7)src net 192.168.1.0/24 : 数据包的源网络地址为192.168.1.0/24
 (8)-w ./target.cap : 保存成cap文件，方便用ethereal(即wireshark)分析
+
+`tcpdump -nnei any port 3306 -C 20 -W 50 -w /tmp/cap.pcap ` 抓mysql的包。
