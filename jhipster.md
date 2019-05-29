@@ -371,4 +371,5 @@ com.netflix.discovery.DiscoveryClient:
 3. 在application-dev.yml下删除swagger相关
 分析应该是swagger与springboot2的兼容问题导致的。
 
+### mvn package 出现前端 npm install故障，怎么更换国内镜像，或者代理
 
