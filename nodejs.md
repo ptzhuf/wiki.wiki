@@ -1,30 +1,29 @@
-NOTE: If you are using Ubuntu Precise or Debian Wheezy, you might want to read about running Node.js >= 6.x on older distros.
+# nodejs 修改安装包全局路径
+```
+npm config set prefix "E:/Developer/nodejs/npm_global"
+npm config set cache "E:/Developer/nodejs/npm_cache"
+```
+增加环境变量避免其他指令找不到npm安装的包
+```
+环境变量增加 NODE_PATH = E:/Developer/nodejs/npm_global
+path 中增加 E:/Developer/nodejs/npm_global
+```
 
-curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
-sudo apt-get install -y nodejs
-Alternatively, for Node.js 10:
+# 调整淘宝镜像
+```
+npm set registry https://r.npm.taobao.org # 注册模块镜像
+npm set disturl https://npm.taobao.org/dist # node-gyp 编译依赖的 node 源码镜像
 
-curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
-sudo apt-get install -y nodejs
-Optional: install build tools
+## 以下选择添加
+npm set sass_binary_site https://npm.taobao.org/mirrors/node-sass # node-sass 二进制包镜像
+npm set electron_mirror https://npm.taobao.org/mirrors/electron/ # electron 二进制包镜像
+npm set ELECTRON_MIRROR https://cdn.npm.taobao.org/dist/electron/ # electron 二进制包镜像
+npm set puppeteer_download_host https://npm.taobao.org/mirrors # puppeteer 二进制包镜像
+npm set chromedriver_cdnurl https://npm.taobao.org/mirrors/chromedriver # chromedriver 二进制包镜像
+npm set operadriver_cdnurl https://npm.taobao.org/mirrors/operadriver # operadriver 二进制包镜像
+npm set phantomjs_cdnurl https://npm.taobao.org/mirrors/phantomjs # phantomjs 二进制包镜像
+npm set selenium_cdnurl https://npm.taobao.org/mirrors/selenium # selenium 二进制包镜像
+npm set node_inspector_cdnurl https://npm.taobao.org/mirrors/node-inspector # node-inspector 二进制包镜像
 
-To compile and install native addons from npm you may also need to install build tools:
-
-sudo apt-get install -y build-essential
-
-$ sudo npm install -g cnpm --registry=https://registry.npm.taobao.org
-
-$ sudo npm config set registry=https://registry.npm.taobao.org
-
-yarn          yarn          yarn          yarn          yarn          yarn          
-curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
-echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-
-sudo apt-get update && sudo apt-get install yarn
-Note: Ubuntu 17.04 comes with cmdtest installed by default. If you’re getting errors from installing yarn, you may want to run sudo apt remove cmdtest first. Refer to this for more information.
-
-If using nvm you can avoid the node installation by doing:
-
-sudo apt-get install --no-install-recommends yarn
-
-sudo yarn config set registry https://registry.npm.taobao.org
+npm cache clean --force # 清空缓存
+```
