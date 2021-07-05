@@ -13,7 +13,7 @@ loose-default-character-set=utf8
 [WinMySQLadmin]  
 Server=D:/Program Files/mysql-5.6.24-winx64/bin/mysqld.exe
 ```
-* 在5.7以上的版本要先为空的data目录进行初始化， 先执行`mysqld.exe --initialize` 或者 `mysqld.exe--initialize-insecure`, 前者会为root用户产生一个随机的密码， 后者则不产生密码。
+* 在5.7以上的版本要先为空的data目录进行初始化， 先执行`mysqld.exe --initialize` 或者 `mysqld.exe--initialize-insecure`, 前者会为root用户产生一个随机的密码， 后者则不产生密码。 千万不要用powershell执行，会导致出错无提示，新安装的主机需要添加MSCVP120.dll和MSCVR120.dll，千万不要用powershell执行，会导致出错无提示，新安装的主机需要添加MSCVP120.dll和MSCVR120.dll，千万不要用powershell执行，会导致出错无提示，新安装的主机需要添加MSCVP120.dll和MSCVR120.dll
 * 启动mysql , 进入到mysql bin目录下执行 `mysqld.exe`
 * 检查是否成功, 执行`mysql -u root`, 进入mysql提示符后执行 `show variables like '%char%';`将展示出所有字符集, 应该为utf-8
 ```
