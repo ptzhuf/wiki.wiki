@@ -17,3 +17,18 @@
 # 关闭自动休眠(默认间隔一段时间后会自动休眠)
 1. systemctl stauts sleep.target 看下状态
 2. `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target` 关闭休眠
+
+# 远程xrdp黑屏
+1. `sudo gedit /etc/xrdp/startwm.sh`
+2. 增加 unset片段, 如下
+```
+if test -r /etc/profile; then
+        . /etc/profile
+fi
+
+unset DBUS_SESSION_BUS_ADDRESS
+unset XDG_RUNTIME_DIR
+
+test -x /etc/X11/Xsession && exec /etc/X11/Xsession
+exec /bin/sh /etc/X11/Xsession
+```
