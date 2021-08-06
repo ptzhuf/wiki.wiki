@@ -1,9 +1,19 @@
-# 实体主机安装ubuntu
+# 实体主机安装ubuntu ( i5-10400)
 1. 下载rufus
 2. 下载ubuntu镜像 20.04.2
-3. 使用rufus 写入镜像到u盘
+3. 使用rufus 写入镜像到u盘, mbr, 一切默认(u盘没问题的话)
+4. 插入U盘到实体主机,开机连续按下del进入bios
+5. bios中选择u盘开机.
+6. 进入安装选择界面, 选择ubuntu. (直接按下enter会导致安装过程黑屏, 应该是10400集成的核显uhd630 不被ubuntu所支持), 所以要按下e进入修改
+7. 找到quiet slash 修改后面的`---` 为 nomodeset, 按下F10
+8. 安装一路顺畅, 选择清除磁盘, 单磁盘全新安装单系统.
+9. 安装完成提示拔出 U盘(媒体介质). 启动
+10. 进入系统选择页面, 选择ubuntu, 这里要再次按e修改, 不然还是会黑屏
+11. 同上,找到quite splash 修改后面的 `---` 为 `nomodeset`. F10进入系统
+12. 上述步骤后, 每次进入系统还是都会黑屏, 需要反复配置, 成功进入系统后应该修改系统配置, 如下
+13. 
 
 
-# 关闭自动休眠
+# 关闭自动休眠(默认间隔一段时间后会自动休眠)
 1. systemctl stauts sleep.target 看下状态
 2. `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target` 关闭休眠
