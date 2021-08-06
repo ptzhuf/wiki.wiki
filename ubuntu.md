@@ -39,6 +39,7 @@
 * 打开系统配置, `网络`, 设置手工代理, 填入http\https\socks5\ftp, 除了socks5, 其他都是配置到http的端口. 
 * 配置firefox, firefox里需要手工选择使用系统代理.
 * 配置chrome, chrome不需要配置, 新版本chrome自动使用系统代理
+参考 https://qv2ray.net/getting-started/
 
 
 
@@ -60,3 +61,7 @@ unset XDG_RUNTIME_DIR
 test -x /etc/X11/Xsession && exec /etc/X11/Xsession
 exec /bin/sh /etc/X11/Xsession
 ```
+
+# 安装chrome
+从chrome官网下载完直接安装会提示无法安装.
+1. 从chrome官网下载
