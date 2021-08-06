@@ -26,8 +26,19 @@
 4. 添加仓库 `echo "deb [arch=amd64] https://qv2ray.net/debian/ `lsb_release -cs` main" | sudo tee /etc/apt/sources.list.d/qv2ray.list` 原qv2ray站点指令有误
 5. 安装`sudo apt update` `sudo apt install qv2ray`
 ## 安装v2ray core
-* 进入`https://github.com/v2fly/v2ray-core/releases` 选择版本, 如`https://github.com/v2fly/v2ray-core/releases/tag/v4.41.1`
-* 
+* 进入`https://github.com/v2fly/v2ray-core/releases` 选择版本, 如`https://github.com/v2fly/v2ray-core/releases/tag/v4.41.1` 下载`v2ray-linux-64.zip`
+* 上面安装的qv2ray 应该在当前用户目录下, 在目录下创建一个vcore `mk vcore` 
+* 将下载的v2ray 压缩包在vcore中解压
+* 配置v2ray中的可执行权限, chmod +x , 怕麻烦就777吧.
+* 运行`sudo qv2ray` 
+* 在`首选项` , `内核设置`中配置`v2ray`执行文件, 以及v2ray资源目录(geoip.dat\geosite.dat所在目录).
+* 配置后点击`检查v2ray核心设置` 来验证你的核心设置
+* 订阅: 在qv2ray的主窗口中选择'默认分组', 点击底部的'分组'按钮, 在弹出的窗口中, 设置分组名称, 点击订阅设置, 勾选'此分组是一个订阅', 配置订阅地址, 然后点击'更新订阅', 'ok'
+* 在qv2ray主界面点击分组名称, 打开分组下拉列表, 右键分组名称测速. 双击延迟最小的那个连上
+* 配置系统代理, 打开qv2ray的首选项中的`入站设置`, 勾选`设置系统代理`
+* 打开系统配置, `网络`, 设置手工代理, 填入http\https\socks5\ftp, 除了socks5, 其他都是配置到http的端口. 
+* 配置firefox, firefox里需要手工选择使用系统代理.
+* 配置chrome, chrome不需要配置, 新版本chrome自动使用系统代理
 
 
 
