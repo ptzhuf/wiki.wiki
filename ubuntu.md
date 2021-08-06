@@ -1,4 +1,4 @@
-# 实体主机安装ubuntu ( i5-10400)
+# 实体主机安装ubuntu 20.04.2 ( i5-10400)
 1. 下载rufus
 2. 下载ubuntu镜像 20.04.2
 3. 使用rufus 写入镜像到u盘, mbr, 一切默认(u盘没问题的话)
@@ -53,7 +53,7 @@
 2. 启动ssh`sudo systemctl start ssh`
 3. 如果有防火墙可能需要允许ssh `sudo ufw allow ssh`
 
-# 安装远程
+# 安装远程桌面
 1. 安装xrdp `sudo apt install xrdp`
 2. 启用xrdp `sudo systemctl enable --now xrdp
 3. 打开防火墙 `sudo ufw allow from any to any port 3389 proto tcp`
@@ -79,3 +79,11 @@ exec /bin/sh /etc/X11/Xsession
 从chrome官网下载完直接安装会提示无法安装.
 1. 从chrome官网下载
 2. 进入目录 `sudo apt install ./chromexxx`
+
+# 安装向日葵
+1. 进入向日葵官网下载向日葵11 for linux图形版本 `https://sunlogin.oray.com/download/`
+2. 直接安装图形版本无太多问题.
+3. 启动配置帐号绑定即可.
+
+# 安装搜狗输入法
+TODO 
