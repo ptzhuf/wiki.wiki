@@ -39,6 +39,7 @@
 * 打开系统配置, `网络`, 设置手工代理, 填入http\https\socks5\ftp, 除了socks5, 其他都是配置到http的端口. 
 * 配置firefox, firefox里需要手工选择使用系统代理.
 * 配置chrome, chrome不需要配置, 新版本chrome自动使用系统代理
+
 参考 https://qv2ray.net/getting-started/
 
 
@@ -46,6 +47,18 @@
 # 关闭自动休眠(默认间隔一段时间后会自动休眠)
 1. systemctl stauts sleep.target 看下状态
 2. `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target` 关闭休眠
+
+# 安装ssh
+1. `sudo apt update` `sudo apt install openssh-server`
+2. 启动ssh`sudo systemctl start ssh`
+3. 如果有防火墙可能需要允许ssh `sudo ufw allow ssh`
+
+# 安装远程
+1. 安装xrdp `sudo apt install xrdp`
+2. 启用xrdp `sudo systemctl enable --now xrdp
+3. 打开防火墙 `sudo ufw allow from any to any port 3389 proto tcp`
+4. 可以在windows上通过`mstsc`进行远程连接了, 连接之前要先手动注销linux ubuntu里正在运行桌面的用户..
+
 
 # 远程xrdp黑屏
 1. `sudo gedit /etc/xrdp/startwm.sh`
@@ -65,3 +78,4 @@ exec /bin/sh /etc/X11/Xsession
 # 安装chrome
 从chrome官网下载完直接安装会提示无法安装.
 1. 从chrome官网下载
+2. 进入目录 `sudo apt install ./chromexxx`
