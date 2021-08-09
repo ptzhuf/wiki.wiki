@@ -91,5 +91,14 @@ exec /bin/sh /etc/X11/Xsession
 3. 一路回车不要修改默认路径, 不要添加密码
 4. 拷贝id_rsa.pub 里的内容到需要使用ssh公钥的地方.
 
+# 安装nodejs
+1. `sudo apt install nodejs`
+2. `node --version` 查看版本为 v10.19.xx
+3. `sudo apt install npm` 安装npm
+4. `sudo npm install -g n` 安装nodejs版本切换工具n
+5. `sudo n stable`用n安装稳定版nodejs
+6. `node --version` `npm --version` 查看版本 还是旧版 以及打印异常
+7. 关闭终端重新打开, 查看版本正常为最新稳定版了.
+
 # 安装搜狗输入法
 TODO 
