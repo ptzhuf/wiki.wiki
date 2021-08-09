@@ -19,6 +19,7 @@
 注意：testcontainer不支持docker windows模式，必须用docker linux模式，不然会报错。
 
 # 常用指令
-| - | - |
+| 含义 | 命令 |
+| ---- | ---- |
 | 启动 | `docker-compose -f xxx.yml up -d` |
 | 进入容器 | `docker exec -it ${docker_image_name} /bin/bash` | 
