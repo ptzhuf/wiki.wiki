@@ -85,5 +85,11 @@ exec /bin/sh /etc/X11/Xsession
 2. 直接安装图形版本无太多问题.
 3. 启动配置帐号绑定即可.
 
+# 生成git ssh key
+1. `cd ~/.ssh` 没有的话创建一个, 有的话做一下备份, `mkdir key_backup` `mv id_isa* key_backup`
+2. 生成key `ssh-keygen -t rsa -C "yourmail@yourmaildomain"`
+3. 一路回车不要修改默认路径, 不要添加密码
+4. 拷贝id_rsa.pub 里的内容到需要使用ssh公钥的地方.
+
 # 安装搜狗输入法
 TODO 
