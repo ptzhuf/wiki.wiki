@@ -100,5 +100,20 @@ exec /bin/sh /etc/X11/Xsession
 6. `node --version` `npm --version` 查看版本 还是旧版 以及打印异常
 7. 关闭终端重新打开, 查看版本正常为最新稳定版了.
 
+# 安装docker
+1. 安装必要包: `sudo apt update` `sudo apt install apt-transport-https ca-certificates curl gnupg-agent software-properties-common`
+2. 导入库密钥: `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+3. 添加存储库: `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+4. 安装Docker CE: `sudo apt update` `sudo apt install docker-ce`
+5. 添加命令组: `sudo usermod -aG docker $USER`
+6. 注销登陆尝试: `docker container run hello-world`  不注销的话, 需要sudo
+## 安装docker-compose
+1. 获取dcoker-compose 到/usr/local/bin/docker-compose `sudo curl -x socks5://127.0.0.1:1089 -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
+2. 配置权限 `sudo chmod +x /usr/local/bin/docker-compose`
+3. 运行 `docker-compose --version` 看看, 如果没权限干脆给777吧
+4. 运行个jhipster工程里的kafka看看, `sudo docker-compose -f ./kafka.yml up -d` 注意之前安装docker没注销要有sudo
+
+
+
 # 安装搜狗输入法
 TODO 
