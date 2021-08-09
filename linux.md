@@ -338,3 +338,8 @@ tcpdump tcp -i eth1 -t -s 0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 
 (8)-w ./target.cap : 保存成cap文件，方便用ethereal(即wireshark)分析
 
 `tcpdump -nnei any port 3306 -C 20 -W 50 -w /tmp/cap.pcap ` 抓mysql的包。
+
+### 在ubuntu linux中使用rsa密钥连接linux ssh
+1. `ssh -i /root/.ssh/ido_sch_pro ido@192.168.1.111 -p 7744`
+2. 提示权限过于开放`It is required that your private key files are NOT accessible by others.`, 就修改密钥的权限
+3. `chmod 600 ~/.ssh/id_rsa`
