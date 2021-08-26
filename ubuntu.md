@@ -113,7 +113,16 @@ exec /bin/sh /etc/X11/Xsession
 3. 运行 `docker-compose --version` 看看, 如果没权限干脆给777吧
 4. 运行个jhipster工程里的kafka看看, `sudo docker-compose -f ./kafka.yml up -d` 注意之前安装docker没注销要有sudo
 
-
-
+# 使用VPN连接公司内网(L2TP)
+1. 安装l2tp `sudo apt install network-manager-l2tp network-manager-l2tp-gnome`
+2. 打开 **网络** VPN 点击加号添加, 选择 **第2层隧道协议(L2TP)`
+3. 输入:名称\网关(VPN对外的IP地址)\用户名\密码
+4. 如果连接不上尝试修改**ppp配置** 钩上点对点加密
+5. 启用VPN: 在右上角或者**网络**界面打开.
+6. 尝试访问内网`ping 192.168.20.1` 无法访问
+7. 查看路由表 `route` 发现路由表中走**ppp0**的vpn网络的地址里没有**192.168.20.1**
+8. 添加路由表 `sudo route add -net 192.168.20.0 netmask 255.255.255.0 gw 172.16.10.1` 
+9. 尝试访问, 成功!
+ 
 # 安装搜狗输入法
 TODO 
