@@ -7,7 +7,7 @@
 6. `lsb_release -a`
 
 ### linux 安装rpm包
-rpm -ivh example.rpm 安装 example.rpm 包并在安装过程中显示正在安装的文件信息及安装进度；
+`rpm -ivh example.rpm` 安装 example.rpm 包并在安装过程中显示正在安装的文件信息及安装进度；
 
 ### linux 如何查看已经安装的rpm包
 `rpm -qa example*`
@@ -29,7 +29,8 @@ rpm -e proftpd
 可以用`rpm -e --nodeps`强制卸载
 
 
-### linux 查看占用端口的进程netstat -apn | grep port
+### linux 查看占用端口的进程
+1. netstat -apn | grep port
 2. ps -ef | grep pid
 
 ### linux 查看当前路径
