@@ -123,6 +123,12 @@ exec /bin/sh /etc/X11/Xsession
 7. 查看路由表 `route` 发现路由表中走**ppp0**的vpn网络的地址里没有**192.168.20.1**
 8. 添加路由表 `sudo route add -net 192.168.20.0 netmask 255.255.255.0 gw 172.16.10.1` 
 9. 尝试访问, 成功!
+
+# 安装钉钉dingtalk
+1. `https://www.v2ex.com/t/800246` 查看下v2ex有没有新版本的钉钉. 目前官方没有直接放出linux版本的钉钉
+2. 下载deb `https://dtapp-pub.dingtalk.com/dingtalk-desktop/xc_dingtalk_update/linux_deb/Release/com.alibabainc.dingtalk_1.0.0.285_amd64.deb`
+3. 双击安装, 如果之前有安装, 建议先卸载
+4. 安装完成后直接打开即可. 这个版本快捷键基本没用...
  
 # 安装搜狗输入法
 TODO 
