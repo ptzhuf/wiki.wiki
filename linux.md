@@ -345,3 +345,7 @@ tcpdump tcp -i eth1 -t -s 0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 
 1. `ssh -i /root/.ssh/ido_sch_pro ido@192.168.1.111 -p 7744`
 2. 提示权限过于开放`It is required that your private key files are NOT accessible by others.`, 就修改密钥的权限
 3. `chmod 600 ~/.ssh/id_rsa`
+
+### 强制关闭指定tcp连接
+1. 安装tcpkill `yum -y install dsniff `
+2. 通过客户端端口杀连接, 查找客户端端口 `netstat -aop | grep 5005` 杀连接 `tcpkill -i eth0 -9 port 54774`
