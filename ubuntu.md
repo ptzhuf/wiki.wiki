@@ -129,6 +129,12 @@ exec /bin/sh /etc/X11/Xsession
 2. 下载deb `https://dtapp-pub.dingtalk.com/dingtalk-desktop/xc_dingtalk_update/linux_deb/Release/com.alibabainc.dingtalk_1.0.0.285_amd64.deb`
 3. 双击安装, 如果之前有安装, 建议先卸载
 4. 安装完成后直接打开即可. 这个版本快捷键基本没用...
+
+# 安裝nginx
+1. 安装pcre `sudo apt install libpcre3 libpcre3-dev`
+2. 安装zlib `sudo apt install zlib1g zlib1g-dev`
+3. 安装openssl 看情况可选
+4. 安装 `./configure --prefix=/opt/nginx --with_ssl_module` `make` `make & install`
  
 # 安装搜狗输入法
 TODO 
