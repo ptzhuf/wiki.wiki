@@ -265,4 +265,29 @@ ServletChain.new HttpHandler
 FilterHandler
 ```
 * 可以跟踪到 handler的处理方式是 通过handler的next方法找到下一个要处理的哦handler... 线索暂时中断, 我们换个思路
-* 在网上搜索nginx forwarded相关的资料发现一篇官方文章, [nginx forwarded](https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/)
+* 在网上搜索nginx forwarded相关的资料发现一篇官方文章, [nginx forwarded](https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/), 文章中说道, X-Forwarded-* 是一种非标准的头部, 而在RFC 7239标准中, 使用 Frowarded来描述这种代理场景下的准确头部, 但是nginx还没有官方提供变量, 需要自己写. 所以我们根据文章所说的加入两段配置, 在http下
+```
+	map $remote_addr $proxy_forwarded_elem {
+	    # IPv4 addresses can be sent as-is
+	    ~^[0-9.]+$          "for=$remote_addr";
+
+	    # IPv6 addresses need to be bracketed and quoted
+	    ~^[0-9A-Fa-f:.]+$   "for=\"[$remote_addr]\"";
+
+	    # Unix domain socket names cannot be represented in RFC 7239 syntax
+	    default             "for=unknown";
+	}
+
+	map $http_forwarded $proxy_add_forwarded {
+	    # If the incoming Forwarded header is syntactically valid, append to it
+	    "~^(,[ \\t]*)*([!#$%&'*+.^_`|~0-9A-Za-z-]+=([!#$%&'*+.^_`|~0-9A-Za-z-]+|\"([\\t \\x21\\x23-\\x5B\\x5D-\\x7E\\x80-\\xFF]|\\\\[\\t \\x21-\\x7E\\x80-\\xFF])*\"))?(;([!#$%&'*+.^_`|~0-9A-Za-z-]+=([!#$%&'*+.^_`|~0-9A-Za-z-]+|\"([\\t \\x21\\x23-\\x5B\\x5D-\\x7E\\x80-\\xFF]|\\\\[\\t \\x21-\\x7E\\x80-\\xFF])*\"))?)*([ \\t]*,([ \\t]*([!#$%&'*+.^_`|~0-9A-Za-z-]+=([!#$%&'*+.^_`|~0-9A-Za-z-]+|\"([\\t \\x21\\x23-\\x5B\\x5D-\\x7E\\x80-\\xFF]|\\\\[\\t \\x21-\\x7E\\x80-\\xFF])*\"))?(;([!#$%&'*+.^_`|~0-9A-Za-z-]+=([!#$%&'*+.^_`|~0-9A-Za-z-]+|\"([\\t \\x21\\x23-\\x5B\\x5D-\\x7E\\x80-\\xFF]|\\\\[\\t \\x21-\\x7E\\x80-\\xFF])*\"))?)*)?)*$" "$http_forwarded, $proxy_forwarded_elem";
+```
+location中
+```
+            proxy_set_header Forwarded "$proxy_add_forwarded;proto=$scheme";
+```
+* 配置后我们再次调试, 发现exchange的 request header中已经有了 Forwarded头部, 并且正确描述了, proto为 https. 然而鹅鹅鹅, 还是没有进入到ForwardedHandler.
+* 没办法我们继续查, 这次我们从框架层查一下spring boot nginx undertow forwarded看看. 终于查到了一篇至关重要的文章[How to cope with x-forwarded-headers in Spring Boot 2.2.0? (Spring Web MVC behind reverse proxy)](https://stackoverflow.com/questions/59126518/how-to-cope-with-x-forwarded-headers-in-spring-boot-2-2-0-spring-web-mvc-behin), 果然万事还是要靠google|stackoverflow啊.
+* 在文章中明确写到  `With Spring Boot <= 2.1.x you had to provide a ForwardedHeaderFilter-Bean. Since Spring Boot 2.2.0 you don't have to do this anymore. Just add server.forward-headers-strategy=NATIVE or server.forward-headers-strategy=FRAMEWORK to your application.properties-file.
+
+NATIVE means that the servlet container (e.g. undertow, tomcat) is resolving the x-forwarded-*-headers which is fine in most cases. If you rely on X-Forwarded-Prefix than you must use FRAMEWORK so that request.getContextPath() is set properly.`
