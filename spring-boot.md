@@ -265,4 +265,4 @@ ServletChain.new HttpHandler
 FilterHandler
 ```
 * 可以跟踪到 handler的处理方式是 通过handler的next方法找到下一个要处理的哦handler... 线索暂时中断, 我们换个思路
-* 在网上搜索nginx forwarded相关的资料发现一篇官方文章, [https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/]
+* 在网上搜索nginx forwarded相关的资料发现一篇官方文章, [nginx forwarded](https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/)
