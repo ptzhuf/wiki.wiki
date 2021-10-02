@@ -141,8 +141,128 @@ import static org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME
         ssl_certificate_key  /opt/nginx/cert/minipro/dev/wanju.12301dev.com.key;
     }
 ```
-* 
+* spring web中设置了cors策略
+```
+    @Bean
+    public CorsFilter corsFilter() {
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        CorsConfiguration config = jHipsterProperties.getCors();
+        if (!CollectionUtils.isEmpty(config.getAllowedOrigins()) || !CollectionUtils.isEmpty(config.getAllowedOriginPatterns())) {
+            log.debug("Registering CORS filter");
+            source.registerCorsConfiguration("/api/**", config);
+            source.registerCorsConfiguration("/management/**", config);
+            source.registerCorsConfiguration("/v2/api-docs", config);
+            source.registerCorsConfiguration("/v3/api-docs", config);
+            source.registerCorsConfiguration("/swagger-resources", config);
+            source.registerCorsConfiguration("/swagger-ui/**", config);
+        }
+        return new CorsFilter(source);
+    }
+``` 
+```
+  cors:
+    # Allow Ionic for JHipster by default (* no longer allowed in Spring Boot 2.4+)
+    allowed-origins: 'http://localhost:8100,http://localhost:9000,http://localhost:9060'
+    allowed-methods: '*'
+    allowed-headers: '*'
+    exposed-headers: 'Authorization,Link,X-Total-Count,X-${jhipster.clientApp.name}-alert,X-${jhipster.clientApp.name}-error,X-${jhipster.clientApp.name}-params'
+    allow-credentials: true
+    max-age: 1800
+```
+* 发起https请求, 检查spring web里的exchange header, origin为 https://domain , scheme为http. 跟踪代码 CorsUtils, 可以看到:
+```
+	/**
+	 * Returns {@code true} if the request is a valid CORS one by checking {@code Origin}
+	 * header presence and ensuring that origins are different.
+	 */
+	public static boolean isCorsRequest(HttpServletRequest request) {
+		String origin = request.getHeader(HttpHeaders.ORIGIN);
+		if (origin == null) {
+			return false;
+		}
+		UriComponents originUrl = UriComponentsBuilder.fromOriginHeader(origin).build();
+		String scheme = request.getScheme();
+		String host = request.getServerName();
+		int port = request.getServerPort();
+		return !(ObjectUtils.nullSafeEquals(scheme, originUrl.getScheme()) &&
+				ObjectUtils.nullSafeEquals(host, originUrl.getHost()) &&
+				getPort(scheme, port) == getPort(originUrl.getScheme(), originUrl.getPort()));
+
+	}
+```
+* 足见, 我们只要保障request的scheme和 origin的scheme一样, 就能解决这个问题
+* 通过询问原阿里支付真大佬, 现B站头部大神, 宙神(宙爷), 后得知使用X-Forwarded-Proto可以解决这个问题, 经资料查询, 可以看到http中 forwarded就是用来解决代理后原始的ip\scheme\port等信息丢失的. 所以我们在nginx location里配置上:
+```
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+```
+* 然鹅鹅鹅鹅......测试后发现并没有卵用....这里要说下我们用的是sprng-boot-2.4.7, undertow-2.2.8. 为什么没有卵用呢, 我们开始了排查之路, 可以先找一下既然request.getScheme, 那一定有地方setScheme! 既然头部是Forwarded的, 找找有没有哪个类是 Forwarded
+* io.undertow.server.handlers.ForwardedHandler
+```
+    @Override
+    public void handleRequest(HttpServerExchange exchange) throws Exception {
+        HeaderValues forwarded = exchange.getRequestHeaders().get(Headers.FORWARDED);
+        if (forwarded != null) {
+            Map<Token, String> values = new HashMap<>();
+            for (String val : forwarded) {
+                parseHeader(val, values);
+            }
+            String host = values.get(Token.HOST);
+            String proto = values.get(Token.PROTO);
+            String by = values.get(Token.BY);
+            String forVal = values.get(Token.FOR);
+
+            if (host != null) {
+                exchange.getRequestHeaders().put(Headers.HOST, host);
+                if (isChangeLocalAddrPort) {
+                    exchange.setDestinationAddress(InetSocketAddress.createUnresolved(exchange.getHostName(), exchange.getHostPort()));
+                }
+            } else if (by != null) {
+                //we only use 'by' if the host is null
+                InetSocketAddress destAddress = parseAddress(by);
+                if (destAddress != null && isChangeLocalAddrPort) {
+                    exchange.setDestinationAddress(destAddress);
+                }
+            }
+            if (proto != null) {
+                exchange.setRequestScheme(proto);
+            }
+            if (forVal != null) {
+                InetSocketAddress sourceAddress = parseAddress(forVal);
+                if (sourceAddress != null) {
+                    exchange.setSourceAddress(sourceAddress);
+                }
+            }
+        }
 
 
-
-
+        next.handleRequest(exchange);
+    }
+```
+* 可以看到ForwardedHandler里是有处理Forwarded的header的. 为什么没有生效呢, 我们下断点看看.
+* 鹅鹅鹅, ForwardedHandler里的断点 没有任何进入! 我们查一下Forwardedhandler是否有被哪一个类调用, 是否需要设置什么属性才能激活.
+* 经过ctrl+b跟踪发现, 这个handler只有在一个 `io.undertow.server.handlers.builder.HandlerBuilder`文件中描述过`io.undertow.server.handlers.RequestDumpingHandler$Builder` 没有任何调用....这个文件有点像spi
+* 既然没有调用, 我们看一下所有handler的接口, 看下有没有机会注册进去. 我们在io.undertow.server.HttpHandler#handleRequest方法上下个断点看看. 跟踪后发现调用顺序大致如下
+```
+HttpContinueReadHandler
+ServletInitialHandler
+SessionRestoringHandler
+PredicateHandler
+SendErrorPageHandler
+PredicateHandler
+AbstractSecurityContextAssociationHandler
+CachedAuthenticatedSessionHandler
+AuthenticationMechanismsHandler
+ServletConfidentialityConstraintHandler
+AbstractConfidentialityHandler
+PredicateHandler
+ServletAuthenticationCallHandler
+SSLInformationAssociationHandler
+RedirectDirHandler
+ServletDispatchingHandler
+ServletChain.new HttpHandler
+() nimingServletSecurityRoleHandler
+FilterHandler
+```
+* 可以跟踪到 handler的处理方式是 通过handler的next方法找到下一个要处理的哦handler... 线索暂时中断, 我们换个思路
+* 在网上搜索nginx forwarded相关的资料发现一篇官方文章, [https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/]
