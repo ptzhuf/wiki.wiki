@@ -291,4 +291,12 @@ location中
 * 在文章中明确写到  
 ``` With Spring Boot <= 2.1.x you had to provide a ForwardedHeaderFilter-Bean. Since Spring Boot 2.2.0 you don't have to do this anymore. Just add server.forward-headers-strategy=NATIVE or server.forward-headers-strategy=FRAMEWORK to your application.properties-file.
 
-NATIVE means that the servlet container (e.g. undertow, tomcat) is resolving the x-forwarded-*-headers which is fine in most cases. If you rely on X-Forwarded-Prefix than you must use FRAMEWORK so that request.getContextPath() is set properly. ```
+NATIVE means that the servlet container (e.g. undertow, tomcat) is resolving the x-forwarded-*-headers which is fine in most cases. If you rely on X-Forwarded-Prefix than you must use FRAMEWORK so that request.getContextPath() is set properly. ``` 哈~~~~! 在spring boot 2.2.0以上默认就不再支持x-forwarded了!!! 需要自己手动配置策略, 支持三种策略 NATIVE | FRAMEWORK 和 NONE. 那么我们试试看 framework, 这个是由spring来处理的模式
+* 调试!成功! 但是我们还是希望看下如果是native, undertow是怎么做的! 再来
+* 跟踪server.forward-headers-strategy=NATIVE的代码, 我们可以在`org.springframework.boot.autoconfigure.web.embedded.UndertowWebServerFactoryCustomizer#getOrDeduceUseForwardHeaders`中看到取了这段spring的配置,整体初始化可以看到在初始化UndertowWebServer的时候有一个明确的判断是否useForwardedHeaders, 有的话,就添加一个`ProxyPeerAddressHandler`, 原来是这个handler才会处理 `X-Forwarded-*`....!!!!!!!
+```
+org.springframework.boot.web.embedded.undertow.UndertowReactiveWebServerFactory#getWebServer
+org.springframework.boot.web.embedded.undertow.UndertowWebServerFactoryDelegate#createHttpHandlerFactories(org.springframework.boot.web.server.AbstractConfigurableWebServerFactory, org.springframework.boot.web.embedded.undertow.HttpHandlerFactory...)
+org.springframework.boot.web.embedded.undertow.UndertowWebServerFactoryDelegate#createHttpHandlerFactories(org.springframework.boot.web.server.Compression, boolean, java.lang.String, org.springframework.boot.web.server.Shutdown, org.springframework.boot.web.embedded.undertow.HttpHandlerFactory...)
+io.undertow.Handlers#proxyPeerAddress
+```
