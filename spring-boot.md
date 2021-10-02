@@ -131,3 +131,18 @@ import static org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME
 实际原因是 没有扫描到 properties的bean. 有两种方法解决:
 1. 在properties属性上加入@Component或者@Configuration
 2. 在main类上添加注解 @EnableConfigurationProperties({A.class, B.class, .....})
+
+### nginx 配置https后, 进入到spring web 提示 invalid cors 跨越请求被拒绝
+* nginx 中设置了ssl配置
+```
+    server {
+        listen       443 ssl;
+        ssl_certificate      /opt/nginx/cert/minipro/dev/wanju.12301dev.com.pem;
+        ssl_certificate_key  /opt/nginx/cert/minipro/dev/wanju.12301dev.com.key;
+    }
+```
+* 
+
+
+
+
