@@ -349,3 +349,6 @@ tcpdump tcp -i eth1 -t -s 0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 
 ### 强制关闭指定tcp连接
 1. 安装tcpkill `yum -y install dsniff `
 2. 通过客户端端口杀连接, 查找客户端端口 `netstat -aop | grep 5005` 杀连接 `tcpkill -i eth0 -9 port 54774`
+
+### 从windows拷贝的zip文件, 在ubuntu linux下解压出现乱码
+1. `unzip -O CP936  xxx.zip` 即可不乱码
