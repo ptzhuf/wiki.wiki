@@ -20,7 +20,7 @@ Example
 ~/.local/share/JetBrains/IntelliJIdea2022.1
 ```
 
-### open maven 项目失败 Maven sync fails with 143 error when calling IntelliJ IDEA from command line and passing pom.xml
+### [2021.1]open maven 项目失败 Maven sync fails with 143 error when calling IntelliJ IDEA from command line and passing pom.xml
 https://youtrack.jetbrains.com/issue/IDEA-277121
 1. 删除掉项目中的.wrapper maven包装器, 这个可能会引起导入问题. (.idea如果有建立也可以一起删除)
 2. 重新new -> project from existing sources, 选择pom.xml文件确认打开项目
