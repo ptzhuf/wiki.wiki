@@ -429,3 +429,8 @@ com.netflix.discovery.DiscoveryClient:
           </div>
         </div>
 ```
+6. 服务端处理：服务端处理就和常规的处理没有什么区别， dto里多加上一个用于接受base64文件内容的字段，然后进行转文件存储或者存到三方对象存储即可 
+```
+            byte[] fileContent = org.springframework.util.Base64Utils.decodeFromString(fileBase64);
+            org.springframework.util.FileCopyUtils.copy(fileContent, file);
+```
