@@ -373,3 +373,59 @@ com.netflix.discovery.DiscoveryClient:
 
 ### mvn package 出现前端 npm install故障，怎么更换国内镜像，或者代理
 
+### 在vue下, 如何上传文件, 并不保存到数据库, 转换成文件保存到本地或者三方OSS等.
+通过jhipster 生成的blob 一般性文件存储字段, 会自动把文件存储到数据库。我们如下解析一下生成的与文件字段相关的代码逻辑：
+1. 有blob字段的文件与一般实体生成的文件主要有几个地方有差异：*.component.ts -> *-update.component.ts -> *-update.vue。
+2. component.ts : 文件中涉及到的修改 `import { mixins } from 'vue-class-component';` `import JhiDataUtils from '@/shared/data/data-utils.service';` `export default class Message extends mixins(JhiDataUtils) {` 添加了混入的功能，混入继承了JhiDataUtils，提供页面使用JhiDataUtils当中的 base64ToFile，openFile等方法。
+3. update.component.ts : 文件中涉及到的修改 `import { mixins } from 'vue-class-component';` `import JhiDataUtils from '@/shared/data/data-utils.service';` `export default class Message extends mixins(JhiDataUtils) {` 添加了混入的功能，混入继承了JhiDataUtils，提供页面使用JhiDataUtils当中的 base64ToFile，openFile等方法。
+4. 如果是手工修改添加字段，还需要注意在`const validations: any = {`中添加额外的字段， 比如添加一个承载base64文件的字段 attachFile。
+5. update.vue : 这个模板文件中修改的内容较多，因为文件本身是需要通过input file选择，最后又要经过base64转换到表单字段进行提交，所以涉及到的东西较多。
+5.1. 这里添加了 A标签用于打开 选中的文件，可以触发在线打开或者下载（这个标签不需要可以不加）。span展示了文件的类型，与文件的size。button按钮用于取消选择的文件。<input type=file>用于选择上传的文件， 其中 v-on:change="setFileData" 用于在选中文件后对相应的 <input name=attachFile> 以及<iput name=attachFileContentType> 进行赋值（文件的base64以及文件的类型），这里要注意contentType的设置要求name必须是 `${field}ContentType`。
+```
+          <div class="form-group">
+            <label class="form-control-label" v-text="$t('mono781App.room.attachFile')" for="room-attachFile">Attach File</label>
+            <div>
+              <div v-if="room.attachFile" class="form-text text-danger clearfix">
+                <a class="pull-left" v-on:click="openFile(room.attachFileContentType, room.attachFile)" v-text="$t('entity.action.open')"
+                  >open</a
+                ><br />
+                <span class="pull-left">{{ room.attachFileContentType }}, {{ byteSize(room.attachFile) }}</span>
+                <button
+                  type="button"
+                  v-on:click="
+                    room.attachFile = null;
+                    room.attachFileContentType = null;
+                  "
+                  class="btn btn-secondary btn-xs pull-right"
+                >
+                  <font-awesome-icon icon="times"></font-awesome-icon>
+                </button>
+              </div>
+              <input
+                type="file"
+                ref="file_attachFile"
+                id="file_attachFile"
+                data-cy="attachFile"
+                v-on:change="setFileData($event, room, 'attachFile', false)"
+                v-text="$t('entity.action.addblob')"
+              />
+            </div>
+            <input
+              type="hidden"
+              class="form-control"
+              name="attachFile"
+              id="room-attachFile"
+              data-cy="attachFile"
+              :class="{ valid: !$v.room.attachFile.$invalid, invalid: $v.room.attachFile.$invalid }"
+              v-model="$v.room.attachFile.$model"
+            />
+            <input
+              type="hidden"
+              class="form-control"
+              name="attachFileContentType"
+              id="room-attachFileContentType"
+              v-model="room.attachFileContentType"
+            />
+          </div>
+        </div>
+```
