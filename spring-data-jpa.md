@@ -28,3 +28,8 @@
 	@JoinTable(name = "game_tag_rel", joinColumns = @JoinColumn(name = "game_id"), inverseJoinColumns = @JoinColumn(name = "tag_id"))
 	private Set<Tag> tagSet;
 ```
+
+### 如何添加字段的默认值
+这里存在两种情况 , 是否使用了lombok builder
+1. 使用了 : 要在字段上加上注解 `@Builder.default`, 初始化字段值 ` private Boolean xxx = true; `
+2. 未使用 : 直接进行字段初始化 ` private Boolean  xxx = true `;
