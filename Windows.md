@@ -39,4 +39,4 @@ dnsTunneling=true
 firewall=true
 autoProxy=true
 ```
-关闭wsl`wsl --shutdown`再重启
+关闭wsl`wsl --shutdown`再重启`wsl`
