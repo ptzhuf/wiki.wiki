@@ -76,3 +76,10 @@ Password: 5iveL!fe
 
 ### gitlab developer无法push到master分支
 在工程的配置页`http://192.168.3.74/ptzhuf/wuxing/protected_branches` 里修改master的保护配置, 允许developer做merge与push
+
+### 如何从gitlab上clone整个group分组下的项目
+参考这个github工程 `https://github.com/czy0727/batch-pull-project`
+1. clone工程, 工程使用jdk8
+2. 修改工程中的properties, 改成自己gitlab的api token, 修改gitlab地址
+3. 如果是使用ssh方式clone要修改 service中的clone方法, 要获取sshGitUrl, 而不是用原来的httpGitUrl
+4. 中文目录会有乱码...
