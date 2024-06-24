@@ -61,4 +61,4 @@ git config --global --unset https.proxy
 4. git push -f origin release/v1.0.1_shouchebangding:release/v1.0.1_shouchebangding
 
 ### git 查看当前所在分支信息，关联的上游分支（推送分支）是哪个
-`git branch -aa`
+`git branch -vv`
