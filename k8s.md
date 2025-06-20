@@ -1,4 +1,4 @@
-##（ack托管(阿里云)）k8s连接阿里云容器镜像仓库获取（acr企业版）
+#（ack托管(阿里云)）k8s连接阿里云容器镜像仓库获取（acr企业版）
 1. 通过acr认证凭证创建 k8s secert
 ```
 kubectl create secret docker-registry acr-secret --docker-server=xxxx-registry-vpc.cn-beijing.cr.aliyuncs.com \
